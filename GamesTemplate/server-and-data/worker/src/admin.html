@@ -16,7 +16,10 @@ select,input,button{font:inherit;border-radius:999px;border:1px solid #3a2a66;ba
 button{cursor:pointer;background:var(--accent);color:#1a1200;border:0;font-weight:700}
 button.ghost{background:transparent;border:1px solid #3a2a66;color:var(--muted)}
 button.danger{background:var(--bad);color:#fff}
-main{padding:16px;max-width:1200px;margin:0 auto;display:grid;gap:16px}
+main{padding:16px;max-width:1200px;margin:0 auto;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+select{max-width:100%;text-overflow:ellipsis}
+/* wide tables scroll inside their card instead of widening the page on a phone */
+.card{overflow-x:auto}details.topic{min-width:0}
 /* a topic: a collapsible block of cards */
 details.topic{background:var(--surface);border-radius:20px;padding:4px 16px 16px}
 details.topic>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:17px;font-weight:700}
@@ -36,6 +39,11 @@ h3 small{font-weight:400}
 .tile span{color:var(--muted);font-size:12px;display:block}
 .tile i{font-style:normal;font-size:12px;font-weight:700}
 .up{color:var(--ok)}.down{color:var(--bad)}.flat{color:var(--muted)}
+.insights{display:grid;gap:8px;margin-bottom:12px}
+.insight{background:var(--card);border-right:4px solid var(--violet);padding:12px 14px;font-size:15px;line-height:1.5}
+.insight.bad{border-right-color:var(--magenta);background:#2e1236}.insight.good{border-right-color:var(--accent)}
+.insight small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tiles.big{grid-template-columns:repeat(3,1fr)}.tiles.big .tile b{font-size:34px}.tiles.big .tile span{font-size:13px}
 .funnel div{display:grid;grid-template-columns:110px 1fr 60px 52px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
 .bar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--magenta),var(--violet))}
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -52,7 +60,7 @@ svg{width:100%;height:120px;display:block}
 #login input{width:100%;margin:12px 0}
 [hidden]{display:none!important}
 body.is-site .g,body:not(.is-site) .s{display:none!important}
-@media (max-width:600px){main{padding:12px}.cards{grid-template-columns:1fr}.funnel div{grid-template-columns:90px 1fr 50px 40px}}
+@media (max-width:600px){main{padding:12px}.tiles.big .tile b{font-size:24px}.insight{font-size:14px}.cards{grid-template-columns:1fr}.funnel div{grid-template-columns:90px 1fr 50px 40px}}
 </style>
 </head>
 <body>
@@ -77,13 +85,18 @@ body.is-site .g,body:not(.is-site) .s{display:none!important}
 </header>
 <main>
   <!-- ===== both pages ===== -->
-  <details class="topic" data-t="summary" open><summary>סיכום <small id="prevNote"></small></summary>
-    <div class="tiles" id="tiles"></div>
+  <!-- quick glance (design A, 2026-11-24): three findings in words, then three big numbers; every topic below starts closed -->
+  <details class="topic" data-t="summary" open><summary>במבט מהיר <small id="glanceNote"></small></summary>
+    <div class="insights" id="insights"></div>
+    <div class="tiles big" id="bigTiles"></div>
     <div class="err" id="aeErr"></div>
+  </details>
+  <details class="topic" data-t="numbers"><summary>כל המספרים <small id="prevNote"></small></summary>
+    <div class="tiles" id="tiles"></div>
   </details>
 
   <!-- ===== the studio site ===== -->
-  <details class="topic s" data-t="s-traffic" open><summary>תנועה <small>· מי הגיע לאתר ומאיפה</small></summary><div class="cards">
+  <details class="topic s" data-t="s-traffic"><summary>תנועה <small>· מי הגיע לאתר ומאיפה</small></summary><div class="cards">
     <div class="card wide"><h3>ביקורים ליום</h3><svg id="sDaily" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="note" id="sDailyNote"></div></div>
     <div class="card wide"><h3>איכות לפי ערוץ <small>· כמה מהביקורים מכל ערוץ פתחו משחק</small></h3><table id="sQuality"></table></div>
     <div class="card"><h3>עמוד ראשון בביקור</h3><table id="sLanding"></table></div>
@@ -92,19 +105,19 @@ body.is-site .g,body:not(.is-site) .s{display:none!important}
     <div class="card wide"><h3>מתי מגיעים <small>· ביקורים לפי יום ושעה, שעון ישראל</small></h3><div class="heat" id="sHeat"></div></div>
   </div></details>
 
-  <details class="topic s" data-t="s-behavior" open><summary>התנהגות באתר <small>· מה עשו בדפים</small></summary><div class="cards">
+  <details class="topic s" data-t="s-behavior"><summary>התנהגות באתר <small>· מה עשו בדפים</small></summary><div class="cards">
     <div class="card"><h3>עמודים שנצפו</h3><table id="sPages"></table></div>
     <div class="card"><h3>מאיפה בעמוד לחצו על משחק</h3><table id="sWhere"></table></div>
     <div class="card"><h3>לאיזה משחק נכנסו מהאתר</h3><table id="sTo"></table></div>
   </div></details>
 
-  <details class="topic s" data-t="s-cross" open><summary>בין האתר למשחקים <small>· מי חוזר, מי משחק בעוד משחק</small></summary><div class="cards">
+  <details class="topic s" data-t="s-cross"><summary>בין האתר למשחקים <small>· מי חוזר, מי משחק בעוד משחק</small></summary><div class="cards">
     <div class="card wide"><h3>חזרה <small>· באתר או בכל משחק</small></h3><div class="tiles" id="sRet"></div><div class="note" id="sRetNote"></div></div>
     <div class="card"><h3>הגיעו לאתר מתוך משחק</h3><table id="sFrom"></table></div>
     <div class="card"><h3>שיחקו בכמה משחקים</h3><table id="sCross"></table></div>
   </div></details>
 
-  <details class="topic s" data-t="s-community" open><summary>קהילה <small>· הרשמה, עוקבים ושיתוף</small></summary><div class="cards">
+  <details class="topic s" data-t="s-community"><summary>קהילה <small>· הרשמה, עוקבים ושיתוף</small></summary><div class="cards">
     <div class="card wide"><h3>הרשמה</h3><div class="tiles" id="sSignupTiles"></div></div>
     <div class="card wide"><h3>נרשמים <small class="muted" id="signupNote"></small></h3><table id="signups"></table></div>
     <div class="card"><h3>עקבו אחרינו</h3><table id="sFollows"></table></div>
@@ -112,21 +125,21 @@ body.is-site .g,body:not(.is-site) .s{display:none!important}
   </div></details>
 
   <!-- ===== a game ===== -->
-  <details class="topic g" data-t="g-funnel" open><summary>משפך ושיעורים <small>· מהביקור ועד שיתוף</small></summary><div class="cards">
+  <details class="topic g" data-t="g-funnel"><summary>משפך ושיעורים <small>· מהביקור ועד שיתוף</small></summary><div class="cards">
     <div class="card"><h3>משפך <small id="funnelNote"></small></h3><div class="funnel" id="funnel"></div></div>
     <div class="card"><h3>שיעורים <small>· לפי ביקורים</small></h3><div class="tiles" id="rates"></div></div>
   </div></details>
 
-  <details class="topic g" data-t="g-stages" open><summary>שלבים <small>· איפה מצליחים ואיפה נופלים</small></summary><div class="cards">
+  <details class="topic g" data-t="g-stages"><summary>שלבים <small>· איפה מצליחים ואיפה נופלים</small></summary><div class="cards">
     <div class="card wide"><h3>ניצחון לפי שלב <small>· "הגיעו לשלב" = מתוך מי שהתחיל משחק</small></h3><table id="stages"></table><div class="note">השלב האחרון נספר לפי "סיים משחק". "ניסו שוב" = לחצו "נסה שוב מהשלב" אחרי הפסד בו, מתוך מי שהפסיד. זמן הפסד = זמן משחק עד ההפסד.</div></div>
   </div></details>
 
-  <details class="topic g" data-t="g-engage" open><summary>חזרה ומעורבות <small>· כמה זמן נשארים והאם חוזרים</small></summary><div class="cards">
+  <details class="topic g" data-t="g-engage"><summary>חזרה ומעורבות <small>· כמה זמן נשארים והאם חוזרים</small></summary><div class="cards">
     <div class="card wide"><h3>חזרה ואורך ביקור</h3><div class="tiles" id="engage"></div><div class="note" id="engageNote"></div></div>
     <div class="card wide"><h3>מתי משחקים <small>· ביקורים לפי יום ושעה, שעון ישראל</small></h3><div class="heat" id="heat"></div></div>
   </div></details>
 
-  <details class="topic g" data-t="g-sources" open><summary>מקורות <small>· מאיפה השחקנים הגיעו</small></summary><div class="cards">
+  <details class="topic g" data-t="g-sources"><summary>מקורות <small>· מאיפה השחקנים הגיעו</small></summary><div class="cards">
     <div class="card wide"><h3>ערוצים <small>· התחילו, סיימו ושיתפו מתוך הביקורים של כל ערוץ. k = הגיעו משיתוף חלקי התחילו</small></h3><table id="channels"></table></div>
     <div class="card wide"><h3>ביקורים ליום</h3><svg id="daily" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="note" id="dailyNote"></div></div>
     <div class="card"><h3>מדינות</h3><table id="countries"></table></div>
@@ -134,14 +147,14 @@ body.is-site .g,body:not(.is-site) .s{display:none!important}
     <div class="card"><h3>מכשירים</h3><table id="devices"></table></div>
   </div></details>
 
-  <details class="topic g" data-t="g-viral" open><summary>ויראליות <small>· שיתוף והבאת חברים</small></summary><div class="cards">
+  <details class="topic g" data-t="g-viral"><summary>ויראליות <small>· שיתוף והבאת חברים</small></summary><div class="cards">
     <div class="card wide"><h3>מחזור ויראלי <small>· כמה זמן מהביקור הראשון של מי ששיתף ועד שחבר הגיע מהקישור שלו</small></h3><div class="tiles" id="cycle"></div><div class="note" id="cycleNote"></div></div>
     <div class="card"><h3>שיתוף לפי ערוץ</h3><table id="share"></table></div>
     <div class="card"><h3>מי הביא חברים</h3><table id="referrals"></table></div>
     <div class="card"><h3>עקבו אחרינו</h3><table id="follows"></table></div>
   </div></details>
 
-  <details class="topic g" data-t="g-board" open><summary>לידרבורד <small>· מחיקה = טרול, בלי אישור נוסף</small></summary>
+  <details class="topic g" data-t="g-board"><summary>לידרבורד <small>· מחיקה = טרול, בלי אישור נוסף</small></summary>
     <table id="board"></table>
   </details>
 
@@ -265,11 +278,69 @@ async function loadGames(select){
   await load();
 }
 
+// ---------- quick glance: findings in words (design A) ----------
+// Each rule returns {kind, score, text, note} or nothing; the three with the highest score are shown. kind: bad (a
+// leak to fix), good (works), info. A rule needs enough data to speak (MIN), so a quiet day shows fewer findings.
+const MIN=20;
+function showInsights(list,empty){
+  const top=list.filter(Boolean).sort((a,b)=>b.score-a.score).slice(0,3);
+  $('#insights').innerHTML=top.length?top.map(i=>`<div class="insight ${i.kind}">${i.text}${i.note?`<small>${i.note}</small>`:''}</div>`).join(''):`<div class="insight">${empty}</div>`;
+}
+function gameInsights(ae){
+  const c=ae.counts||{},rt=ae.rates||{},st=ae.stages||[],ret=ae.retention||{},refs=ae.referrals||[],vc=ae.viralCycle||{};
+  const out=[];
+  // the stage people leave in the middle of most (closing the page, not losing)
+  const leak=st.filter(s=>s.started>=MIN).map(s=>({...s,left:Math.max(0,s.started-s.won-s.lost)})).sort((a,b)=>b.left/b.started-a.left/a.started)[0];
+  if(leak&&leak.left/leak.started>=0.15)out.push({kind:'bad',score:leak.left/leak.started*100+20,
+    text:`${pct(leak.left,leak.started)} עוזבים באמצע השלב ${esc(leak.stage)}, בלי לנצח ובלי להפסיד.`,note:`${fmt(leak.left)} מתוך ${fmt(leak.started)} שהתחילו אותו. השלב עם הכי הרבה עזיבות.`});
+  // the hardest stage
+  const hard=st.filter(s=>s.started>=MIN&&s.lost>0).sort((a,b)=>a.won/a.started-b.won/b.started)[0];
+  if(hard&&hard.won/hard.started<0.6)out.push({kind:'bad',score:(1-hard.won/hard.started)*80,
+    text:`השלב ${esc(hard.stage)} הכי קשה: רק ${pct(hard.won,hard.started)} מנצחים בו.`,note:`${fmt(hard.lost)} הפסדים, ${pct(hard.retried,hard.lost)} מהם ניסו שוב.`});
+  // trying again after a loss
+  if(rt.lost>=MIN){const r=rt.againAfterLoss/rt.lost;out.push({kind:r>=0.5?'good':'bad',score:r>=0.5?45:70,
+    text:`${pct(rt.againAfterLoss,rt.lost)} לוחצים "נסה שוב" אחרי הפסד.${r>=0.5?' הקושי לא מבריח.':' רוב המפסידים עוזבים.'}`,note:`${fmt(rt.againAfterLoss)} מתוך ${fmt(rt.lost)} ביקורים שהיה בהם הפסד.`});}
+  // who brings new players: the owner's links or the players' own
+  const fromNadav=refs.filter(r=>r.owner).reduce((a,r)=>a+(+r.n),0),allRefs=refs.reduce((a,r)=>a+(+r.n),0);
+  if(allRefs>=5&&fromNadav/allRefs>=0.5)out.push({kind:'info',score:60,
+    text:`${fmt(fromNadav)} מתוך ${fmt(allRefs)} כניסות מקישור שותף הגיעו מקישורים של נדב. השחקנים כמעט לא משתפים.`,note:`K (חברים לכל שחקן) = ${rt.started?(c.referral_start/rt.started).toFixed(2):'-'}. מחזור ויראלי: ${vc.medianH==null?'אין נתונים':vc.medianH+' שעות'}.`});
+  else if(rt.started>=MIN)out.push({kind:c.referral_start/rt.started>=0.3?'good':'info',score:40,
+    text:`כל שחקן מביא ${(c.referral_start/rt.started).toFixed(2)} שחקנים חדשים (K).`,note:`${fmt(c.referral_start)} הגיעו מקישור ששותף, מתוך ${fmt(rt.started)} שהתחילו.`});
+  // coming back the next day
+  if(ret.d1&&ret.d1.base>=MIN){const r=ret.d1.back/ret.d1.base;out.push({kind:r<0.1?'bad':'good',score:r<0.1?50:35,
+    text:`${pct(ret.d1.back,ret.d1.base)} חוזרים למחרת.`,note:'הממוצע במשחקי מובייל בערך 22%. משחק דפדפן בלי התקנה יהיה נמוך יותר.'});}
+  // finishing a run at all
+  if(rt.started>=MIN){const r=rt.runEnd/rt.started;if(r<0.4)out.push({kind:'bad',score:(1-r)*60,
+    text:`רק ${pct(rt.runEnd,rt.started)} ממי שהתחיל מגיע לסוף ריצה (ניצחון או הפסד).`,note:`${fmt(rt.runEnd)} מתוך ${fmt(rt.started)} ביקורים שהתחילו משחק.`});}
+  showInsights(out,'עוד אין מספיק נתונים בטווח הזה. נסה טווח ארוך יותר.');
+}
+function siteInsights(ae){
+  const v=ae.visits||{},q=(ae.channelQuality||[]).filter(r=>r.visits>=5),to=ae.toGames||[],wh=ae.toWhere||[],x=ae.crossPlay||{},c=ae.counts||{};
+  const out=[];
+  if(v.tracked>=MIN){const r=v.bounced/v.tracked;out.push({kind:r>0.6?'bad':'good',score:r*90,
+    text:`${pct(v.bounced,v.tracked)} מהביקורים באתר נגמרים אחרי דף אחד, בלי לפתוח משחק.`,note:`${fmt(v.openedGame)} מתוך ${fmt(v.tracked)} ביקורים פתחו משחק.`});}
+  if(q.length>=2){const best=[...q].sort((a,b)=>b.openedGame/b.visits-a.openedGame/a.visits)[0];if(best.openedGame>0)out.push({kind:'good',score:45,
+    text:`הערוץ שהכי שולח לשחק: ${esc(best.ch||'(none)')}. ${pct(best.openedGame,best.visits)} מהביקורים ממנו פתחו משחק.`,note:`${fmt(best.visits)} ביקורים מהערוץ הזה.`});}
+  const clicks=wh.reduce((a,r)=>a+(+r.n),0);
+  if(clicks>=5){const w=wh[0];out.push({kind:'info',score:40,
+    text:`רוב הלחיצות על משחק מגיעות מ${esc(PLACE[w.place]||w.place)} (${pct(w.n,clicks)}).`,note:to[0]?`המשחק שהכי לוחצים עליו: ${esc(to[0].game)}.`:''});}
+  if(x.players>=MIN){const two=(x.two||0)+(x.threePlus||0);out.push({kind:two/x.players<0.1?'bad':'good',score:two/x.players<0.1?55:30,
+    text:`${pct(two,x.players)} מהשחקנים שיחקו ביותר ממשחק אחד.`,note:`${fmt(two)} מתוך ${fmt(x.players)} שחקנים בכל המשחקים.`});}
+  if(c.signup_start>=3)out.push({kind:'info',score:25,text:`${pct(c.signup,c.signup_start)} ממי שפתח את ההרשמה השלים אותה.`,note:`${fmt(c.signup)} מתוך ${fmt(c.signup_start)}.`});
+  showInsights(out,'עוד אין מספיק נתונים בטווח הזה. נסה טווח ארוך יותר.');
+}
+
 // ---------- the studio site ----------
 function renderSite(ae,signupTotal){
   const c=ae.counts||{},v=ae.visits||{},x=ae.crossPlay||{},p=ae.prev||{},rt=ae.retention||{};
   const back=(ae.fromGames||[]).reduce((a,r)=>a+r.visits,0);
   const users=ae.uniques?+ae.uniques.users:0;
+  siteInsights(ae);
+  tiles('#bigTiles',[
+    tile('ביקורים באתר',fmt(c.session_start),c.session_start||0,p.visits),
+    tile('פתחו משחק',pct(v.openedGame,v.tracked)),
+    tile('נרשמו',fmt(c.signup),c.signup||0,p.signups),
+  ]);
   tiles('#tiles',[
     tile('ביקורים באתר',fmt(c.session_start),c.session_start||0,p.visits),
     tile('אנשים',fmt(users),users,p.users),
@@ -312,6 +383,12 @@ function renderSite(ae,signupTotal){
 function renderGame(s,ae){
   const c=ae.counts||{},p=ae.prev||{},rt=ae.rates||{},ret=ae.retention||{},sl=ae.sessionLength||{};
   const users=ae.uniques?+ae.uniques.users:0;
+  gameInsights(ae);
+  tiles('#bigTiles',[
+    tile('ביקורים',fmt(c.session_start),c.session_start||0,p.visits),
+    tile('סיימו ריצה (מתוך מי שהתחיל)',pct(rt.runEnd,rt.started)),
+    tile('K · חברים לכל שחקן',rt.started?(c.referral_start/rt.started).toFixed(2):'-'),
+  ]);
   tiles('#tiles',[
     tile('ביקורים',fmt(c.session_start),c.session_start||0,p.visits),
     tile('אנשים',fmt(users),users,p.users),
@@ -380,11 +457,12 @@ async function load(){
   const isSite=game==='site';
   document.body.classList.toggle('is-site',isSite);
   $('#prevNote').textContent=periodNote(days);
+  $('#glanceNote').textContent='· '+($('#days').selectedOptions[0]?.textContent||'')+'. החצים: מול התקופה הקודמת';
   const signupTotal=isSite?loadSignups():Promise.resolve(null);
   const [s,b]=await Promise.all([api(`/v1/admin/games/${game}/stats?${days.startsWith('h')?`days=7&hours=${days.slice(1)}`:`days=${days}`}`),isSite?{rows:[]}:api(`/v1/admin/games/${game}/board?limit=50`)]);
   const ae=s.ae;
   $('#aeErr').textContent=ae.error?`אנליטיקה לא זמינה: ${ae.error}\n(מקומית זה צפוי. בענן: הגדר CF_ACCOUNT_ID ו־CF_API_TOKEN.)`:'';
-  if(ae.error){$('#tiles').innerHTML=isSite?'':tile('שחקנים (סה"כ)',fmt(s.d1.players));return;}
+  if(ae.error){$('#insights').innerHTML='';$('#bigTiles').innerHTML=isSite?'':tile('שחקנים (סה"כ)',fmt(s.d1.players));return;}
   if(isSite){renderSite(ae,await signupTotal);return;}
   renderGame(s,ae);
   table('#board',b.rows,['#','כינוי','ניקוד','זמן','שלב','גרסה','מדינה','עודכן',''],(r)=>{
