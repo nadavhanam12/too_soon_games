@@ -173,22 +173,9 @@ shell and attach the `game-dev` launch config. Debug: `?screen=community` (or re
 next to the current goal), `__hrHere()`, `__chaserHere()`, `__pedsHere(n)` (stands the nearest pedestrians in front of the car), `__heli()` (starts a helicopter patrol now), `__lose()`, `__stages()`, `__carSound()` (live engine / skid / scrape levels), `__peek()` (car + GPS point, read by
 the bot in `playthrough.mjs`: sick → ring → WASTED), plus the template's `__go`, `__advance`, `__state`.
 
-## Ideas to build later (Nadav, 2026-11-17; not started)
+## Ideas to build later
 
-1. **Story timeline at the top. DONE 2026-11-17** (`play.ts` `timeline()`, names in `content.ts` `TIMELINE`; in the HUD band on driving legs, on a top strip in the gray scenes and the PC). Original note: A line across the top of the screen from "woke up" to "playing Six", with a
-   dot per milestone and a marker that moves along it as you play. Each time you reach a milestone (e.g. a
-   mini-game such as the boss scene), its name appears above the dot: "Getting a day off", "Getting a copy of
-   the game", etc. Hooks: the six stages in `play.ts` (`ORDER`, `setStage` / `stageDone`); the HUD already uses the
-   top band (`hud()`), so the timeline has to share or replace part of it.
-2. **Shoot from the car, with a cooldown.** A fire button (touch) plus a key; after a shot it is unusable for a
-   while, with a visible cooldown. Open: what it hits (chasers? HR minivan?) and what a hit does.
-3. **Day/night cycle with lighting. PARTLY DONE 2026-11-17:** the home leg is in the evening (`legs.ts` sets `D.dusk = 1`
-   after `resetWorld`, which resets it to 0; `Frame.dusk` → `lazy/world3d.ts` `setDusk`: low orange sun with long
-   shadows, purple sky / fog, lit windows (`windowTex().lit`), bigger lamp glows + pools on the road, headlight beams
-   and red tail glows on every car (`addLights`), more bloom and exposure; all levels are the `EVE_*` constants). The
-   commute and the launch leg stay in daylight; no gradual change over a run yet. Original note: The light changes over the run (morning commute → evening/night by the drive
-   home), with lights that matter at night: street lamps, headlights, neon. Hooks: `lazy/world3d.ts` (sun light,
-   hemisphere light, fog, sky shader, the lamp points, car headlight meshes); the time of day can follow the stage.
+None. Dropped 2026-11-24 (Nadav): the game is released, no more features. The timeline (idea 1) and the evening home leg (part of idea 3) were built; shooting from the car and a full day/night cycle were not.
 
 ## Still missing for publishing
 
