@@ -1,0 +1,277 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400..900&display=swap"><style>* { margin: 0 } body { font: 32px/1.2 sans-serif; background:#555 }
+body > section { width: 1920px !important; height: 1080px !important; overflow: hidden !important; box-sizing: border-box !important; position: relative; isolation: isolate; margin-bottom:40px !important }
+aside { display: none !important } h1{font-size:96px;font-weight:600} h2{font-size:64px;font-weight:600} h3{font-size:44px;font-weight:600}
+table { width: 100%; border-collapse: separate; border-spacing: 0; border: solid #fff3; border-width: 2px 0 0 2px }
+th, td { padding: .35em .6em; text-align: left; border: solid #fff3; border-width: 0 2px 2px 0 } x-shape, x-icon { display:block }
+.in, .bar .fill { animation: none !important }</style><style>:root {
+  --ink: #17121F;
+  --ink2: #221A2E;
+  --paper: #F5EFE6;
+  --soft: #C9BFD6;
+  --pink: #FF4F9A;
+  --teal: #35E0CC;
+  --sun: #FFC83D;
+  --line: #3A2F4A;
+}
+/* RTL without `direction` (Slides drops it): every row is written right-to-left in the source, and each Hebrew text block is wrapped in RLE…PDF marks. */
+body { font-family: 'Rubik', Arial, sans-serif; text-align: right; color: var(--paper); }
+section { padding: 128px; background: var(--ink); color: var(--paper); display: flex; flex-direction: column; gap: 40px; }
+section.alt { background: var(--ink2); }
+section.sun { background: var(--sun); color: var(--ink); }
+
+.eyebrow { font-size: 26px; font-weight: 700; color: var(--teal); letter-spacing: 2px; }
+h1 { font-size: 112px; font-weight: 900; line-height: 1.0; color: var(--paper); }
+h2 { font-size: 72px; font-weight: 800; line-height: 1.1; color: var(--paper); }
+h3 { font-size: 36px; font-weight: 700; line-height: 1.2; color: var(--paper); }
+.body { font-size: 32px; line-height: 1.45; color: var(--soft); }
+.small { font-size: 26px; line-height: 1.4; color: var(--soft); }
+.pink { color: var(--pink); }
+.teal { color: var(--teal); }
+.yellow { color: var(--sun); }
+
+/* cover */
+section.cover { padding: 0; flex-direction: row; gap: 0; }
+.cover .art { width: 608px; height: 1080px; object-fit: cover; }
+.cover .words { flex: 1; padding: 128px 128px 128px 96px; align-items: flex-end; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
+.cover .logo { width: 120px; height: 120px; object-fit: contain; }
+.cover .sub { font-size: 40px; line-height: 1.35; color: var(--soft); }
+.cover .date { font-size: 28px; font-weight: 700; color: var(--sun); }
+
+/* cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; flex: 1; }
+.cards.three { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: var(--ink2); border: 2px solid var(--line); border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+section.alt .card { background: var(--ink); }
+.card .tag { font-size: 24px; font-weight: 700; color: var(--pink); }
+.card .cardtext { font-size: 30px; line-height: 1.45; color: var(--soft); }
+
+/* split with picture */
+.split { display: flex; flex-direction: row; gap: 72px; align-items: center; flex: 1; }
+.split .col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+.phone { width: 420px; height: 746px; object-fit: cover; border-radius: 28px; border: 3px solid var(--line); }
+.phone.board { width: 470px; height: 664px; object-fit: contain; background: #120E18; }
+
+/* timeline table */
+table { font-size: 30px; color: var(--paper); width: 100%; text-align: right; }
+.tl th { color: var(--teal); }
+
+/* big numbers */
+.nums { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.num { background: var(--ink2); border-radius: 24px; padding: 40px; display: flex; flex-direction: column; gap: 10px; }
+.num .big { font-size: 96px; font-weight: 900; line-height: 1.0; color: var(--sun); }
+.num .what { font-size: 28px; line-height: 1.35; color: var(--soft); }
+
+/* stage bars */
+.bars { display: flex; flex-direction: column; gap: 18px; }
+.bar { display: flex; flex-direction: row; align-items: center; gap: 28px; }
+.bar .name { width: 300px; text-align: right; font-size: 30px; font-weight: 700; color: var(--paper); }
+.bar .track { flex: 1; height: 52px; background: var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: row; justify-content: flex-end; }
+.bar .fill { height: 52px; background: var(--teal); border-radius: 12px; }
+.bar .fill.low { background: var(--pink); }
+.bar .pct { width: 130px; text-align: left; font-size: 32px; font-weight: 800; color: var(--paper); }
+.note { font-size: 28px; line-height: 1.4; color: var(--soft); }
+
+/* lists */
+.list { display: flex; flex-direction: column; gap: 22px; }
+.item { display: flex; flex-direction: row; gap: 24px; align-items: flex-start; }
+.item .dot { width: 18px; height: 18px; border-radius: 9px; background: var(--teal); margin-top: 16px; }
+.item .dot.bad { background: var(--pink); }
+.item .dot.go { background: var(--sun); }
+.item .itext { flex: 1; font-size: 32px; line-height: 1.4; color: var(--soft); }
+.item .itext b { color: var(--paper); }
+.list.big { flex: 1; justify-content: center; gap: 44px; }
+.list.big .itext { font-size: 38px; }
+.list.big .dot { width: 22px; height: 22px; border-radius: 11px; margin-top: 20px; }
+.list.big.six { gap: 26px; }
+.list.big.six .itext { font-size: 34px; }
+.list.big.six .dot { margin-top: 17px; }
+
+section.sun h2 { color: var(--ink); }
+section.sun .eyebrow { color: #7A3B00; }
+section.sun .item .itext { color: #3B2A10; }
+section.sun .item .itext b { color: var(--ink); }
+section.sun .item .dot { background: var(--ink); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes grow { from { opacity: 0; transform: scaleX(0.2); } to { opacity: 1; transform: scaleX(1); } }
+.in { animation: rise 500ms ease-out both; animation-delay: calc(var(--i, 0) * 110ms); }
+.bar .fill { animation: grow 700ms ease-out both; animation-delay: calc(var(--i, 0) * 90ms + 200ms); transform-origin: right center; }
+</style></head><body>
+<section id="cover" class="cover">
+<img class="art" src="img/title.jpg" alt="מסך הפתיחה של Nice City: הדמות במכונית מול חנות משחקים עם תור ארוך">
+<div class="words">
+<img class="logo in" src="img/studio-logo.png" alt="הלוגו של Too Soon Games">
+<p class="eyebrow in" style="--i:1">‫סיכום ריליס של Too Soon Games‬</p>
+<h1 class="in" style="--i:2">TSG: Nice City</h1>
+<p class="sub in" style="--i:3">‫משחק הפרודיה ליום ההשקה של GTA 6, ומה שעלה איתו לאוויר: האתר, השרת והפייפליין השיווקי.‬</p>
+<p class="date in" style="--i:4">‫16 עד 24 בנובמבר 2026‬</p>
+</div>
+<aside>פתיחה: זה הסיכום של הריליס של 18–19 בנובמבר. המשחק המרכזי הוא Nice City, ויחד איתו עלו שינויים באתר, בשרת ובכלים לשיווק. בסוף יש רטרו ומה הלאה.</aside>
+</section>
+
+<section id="shipped" class="alt">
+<p class="eyebrow">‫מה יצא בריליס‬</p>
+<h2>‫משחק חדש, שלושה משחקים מעודכנים, אתר ושרת‬</h2>
+<div class="cards">
+<div class="card in" style="--i:1"><p class="tag">‫שלושת המשחקים הקודמים‬</p><h3>‫פורסמו מחדש על התבנית החדשה‬</h3><p class="cardtext">‫המשחקים Drop the Chip, ‏Not On My Flight ו־Half a Marathon קיבלו טבלת שיאים של 10 שורות, סאונד שעובד בטלפון וקבצים שמתעדכנים מיד.‬</p></div>
+<div class="card in" style="--i:0"><p class="tag">‫משחק חדש‬</p><h3>‫גרסה 0.1.21 של Nice City‬</h3><p class="cardtext">‫פרודיה על יום ההשקה של GTA 6: עיר תלת־ממד, שני מסלולים, מיני־משחקים ומרדף הביתה.‬</p></div>
+<div class="card in" style="--i:3"><p class="tag">‫השרת והכלים‬</p><h3>‫מוכן לעומס, ופייפליין שיווק‬</h3><p class="cardtext">‫הגבלת בקשות לכל משתמש, תקרת חיוב, חשבונות משתמשים וסינון בוטים. פקודה אחת מריצה 14 שלבי שיווק.‬</p></div>
+<div class="card in" style="--i:2"><p class="tag">‫האתר‬</p><h3>‫פיד, ערכות עיתונות והרשמה‬</h3><p class="cardtext">‫עיצוב בסגנון פיד, "עקבו אחרינו" עם יוטיוב, ערכת עיתונות לכל משחק, כרטיס הרשמה במייל ואנליטיקה באדמין.‬</p></div>
+</div>
+<aside>הריליס הוא לא רק המשחק: כל ארבעת המשחקים עלו מחדש, ועלו גם האתר, השרת והכלים שבנינו להשקה.</aside>
+</section>
+
+<section id="game">
+<div class="split">
+<img class="phone" src="img/montage.jpg" alt="המונטאז' של ארבע הדמויות: אתה, הבוס, המוכר והארוסה, עם הלוגו של Nice City">
+<div class="col">
+<p class="eyebrow">‫המשחק‬</p>
+<h2>‫חיכית 13 שנה. נשאר רק להשיג יום חופש‬</h2>
+<div class="list">
+<div class="item in" style="--i:0"><p class="itext">‫<b>הבוס:</b> להתחלות חולה, להתפטר, או להסכים ולהפסיד.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:1"><p class="itext">‫<b>החנות:</b> לעקוף את התור, ולשלם בהלוואה, בגניבה או בטבעת האירוסין.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:2"><p class="itext">‫<b>הדרך הביתה:</b> מרדף של משטרה, כרישי הלוואות או הארוסה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:3"><p class="itext">‫<b>הסוף:</b> לעבור את הארוסה ולנחש את הסיסמה למחשב.‬</p><div class="dot"></div></div>
+</div>
+<p class="small">‫כ־4 דקות, חינם, בטלפון ובמחשב. הגרפיקה משתדרגת לאורך הסיפור, משלב II עד שלב VI.‬</p>
+</div>
+</div>
+<aside>הזווית מהמחקר: אחרי 13 שנות המתנה, האויב האחרון הוא הבוס. המותג האמיתי מופיע רק במסך העובדות, בלי לוגו ובלי אומנות שלהם.</aside>
+</section>
+
+<section id="timeline" class="alt">
+<p class="eyebrow">‫זמנים מול התוכנית‬</p>
+<h2>‫התוכנית: 10 שעות למשחק. בפועל: כמעט 3 ימים‬</h2>
+<table class="tl">
+<tr><th style="width:30%;text-align:right">‫מה קרה‬</th><th style="width:16%;text-align:right">‫כמה‬</th><th style="width:30%;text-align:right">‫מתי‬</th><th style="width:24%;text-align:right">‫שלב‬</th></tr>
+<tr><td>‫בזמן‬</td><td>‫שעה‬</td><td>‫16.11 ב־23:14‬</td><td>‫מחקר‬</td></tr>
+<tr><td>‫עיר תלת־ממד ומרדפים‬</td><td>‫יום‬</td><td>‫17.11 מ־01:32 עד הערב‬</td><td>‫בנייה עד פרסום ראשון‬</td></tr>
+<tr><td>‫שליטה במגע, מרדף, צלילים‬</td><td>‫12 גרסאות‬</td><td>‫17.11 עד 18.11 ב־19:42‬</td><td>‫ליטוש‬</td></tr>
+<tr><td>‫12 סבבים על הקליף הראשי‬</td><td>‫כ־15 שעות‬</td><td>‫18.11 ב־12:00 עד 19.11 ב־03:36‬</td><td>‫שיווק‬</td></tr>
+<tr><td>‫המשחק באוויר בזמן‬</td><td></td><td>19.11</td><td>‫יום ההשקה של GTA 6‬</td></tr>
+</table>
+<p class="note">‫המחקר כבר הזהיר שהרעיון גדול ממשחק של 10 שעות. הגענו בזמן לאירוע, אבל לא בזמן שתכננו.‬</p>
+<aside>שווה לעצור כאן: הגענו בזמן לאירוע, אבל הפייפליין של 10 שעות למשחק עוד לא עובד בפועל. רוב החריגה היא בליטוש ובשיווק.</aside>
+</section>
+
+<section id="numbers">
+<p class="eyebrow">‫המספרים של Nice City, נכון ל־24.11‬</p>
+<h2>‫270 שחקנים, ורובם באו פעם אחת‬</h2>
+<div class="nums">
+<div class="num in" style="--i:2"><p class="big">97%</p><p class="what">‫מהשחקנים באו רק ביום אחד‬</p></div>
+<div class="num in" style="--i:1"><p class="big">89%</p><p class="what">‫מאלה שלחצו "התחל" בטלפון הגיעו לשלב הראשון‬</p></div>
+<div class="num in" style="--i:0"><p class="big">270</p><p class="what">‫שחקנים, מתוך 385 ביקורים, בלי הכניסות שלנו ובלי בוטים‬</p></div>
+<div class="num in" style="--i:5"><p class="big">?</p><p class="what">‫שחקנים לפי ערוץ ושיתופים: עוד לא נמדד, ייכנס לאדמין החדש‬</p></div>
+<div class="num in" style="--i:4"><p class="big">4,828</p><p class="what">‫השיא בטבלה, של השחקן tom‬</p></div>
+<div class="num in" style="--i:3"><p class="big">38</p><p class="what">‫שחקנים סיימו את המשחק וניצחו, כ־14% מהשחקנים‬</p></div>
+</div>
+<aside>השחקנים, הנטישה והמנצחים נספרו ממסד הנתונים ב־24.11, בלי המזהים שלנו (גם הניצחונות של נדב וגל הוצאו). הביקורים וה־89% מהאנליטיקה ב־23.11, אחרי שהוצאו הכניסות שלנו וסורקי גוגל; מאז לא נוספו שחקנים. מה שחסר: מאיפה הגיעו השחקנים וכמה שיתפו. זה ייכנס לעיצוב החדש של האדמין.</aside>
+</section>
+
+<section id="funnel" class="alt">
+<p class="eyebrow">‫איפה שחקנים נופלים‬</p>
+<h2>‫הנסיעה הראשונה מאבדת חצי מהשחקנים‬</h2>
+<div class="bars">
+<div class="bar"><p class="pct">54%</p><div class="track"><div class="fill low" style="width:54%;--i:0"></div></div><p class="name">‫הנסיעה לעבודה‬</p></div>
+<div class="bar"><p class="pct">75%</p><div class="track"><div class="fill" style="width:75%;--i:1"></div></div><p class="name">‫הבוס‬</p></div>
+<div class="bar"><p class="pct">64%</p><div class="track"><div class="fill" style="width:64%;--i:2"></div></div><p class="name">‫הדרך לחנות‬</p></div>
+<div class="bar"><p class="pct">91%</p><div class="track"><div class="fill" style="width:91%;--i:3"></div></div><p class="name">‫המוכר‬</p></div>
+<div class="bar"><p class="pct">76%</p><div class="track"><div class="fill" style="width:76%;--i:4"></div></div><p class="name">‫המרדף הביתה‬</p></div>
+<div class="bar"><p class="pct">91%</p><div class="track"><div class="fill" style="width:91%;--i:5"></div></div><p class="name">‫הארוסה‬</p></div>
+<div class="bar"><p class="pct">91%</p><div class="track"><div class="fill" style="width:91%;--i:6"></div></div><p class="name">‫הסיסמה‬</p></div>
+</div>
+<p class="note">‫אחוז מאלה שהתחילו כל שלב וגם סיימו אותו. זה תומך בהשערה שההתחלה חייבת להרשים: מי שעובר את הנסיעה הראשונה כמעט תמיד ממשיך.‬</p>
+<aside>זו התובנה הכי חשובה מהדאטה. השלבים המדוברים (הבוס, המוכר, הארוסה) עוברים טוב. הנהיגה, במיוחד הראשונה, היא המקום שבו מאבדים אנשים. השאלה לדיון: נהיגה קצרה וקלה יותר בהתחלה, או לפתוח במשהו אחר.</aside>
+</section>
+
+<section id="infra">
+<div class="split">
+<img class="phone board" src="img/board.jpg" alt="טבלת השיאים של Nice City בטלפון: Day-One Legends, עשרת הראשונים">
+<div class="col">
+<p class="eyebrow">‫השרת והאתר‬</p>
+<h2>‫שבוע בלי אף שגיאה בשרת‬</h2>
+<div class="list">
+<div class="item in" style="--i:0"><p class="itext">‫<b>10,359 בקשות, 0 שגיאות</b> בשבוע ההשקה. בערך 45 אלף בחודש, מתוך 10 מיליון שכלולים בחבילה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:1"><p class="itext">‫<b>תקציב קבוע:</b> חבילה של 5 דולר בחודש, עם תקרה שלא מאפשרת חיוב מעבר לה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:2"><p class="itext">‫<b>הגנה מהצפה:</b> כל משתמש מוגבל במספר הבקשות לדקה, ובדקנו עומס לפני ההשקה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:3"><p class="itext">‫<b>טבלת שיאים חדשה:</b> תמיד 10 שורות, ומי שלא בטופ רואה את המקום שלו בשורה האחרונה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:4"><p class="itext">‫<b>נתונים נקיים:</b> הכניסות שלנו וסורקי גוגל כבר לא נספרים.‬</p><div class="dot"></div></div>
+</div>
+</div>
+</div>
+<aside>התשתית עמדה יפה. בחבילה של 5$ יש מקום פי 200 ממה שהיה. הסיכון הבא הוא רק חישוב הדירוג, כשמשחק יעבור עשרות אלפי ניקודים.</aside>
+</section>
+
+<section id="marketing" class="alt">
+<div class="split">
+<img class="phone" src="img/result.jpg" alt="מסך הניצחון של Nice City: MISSION PASSED, הפוסטר, הקבלה של יום ההשקה והניקוד 4,805">
+<div class="col">
+<p class="eyebrow">‫השיווק סביב ההשקה‬</p>
+<h2>‫הכל יצא ביום אחד, בלי כסף על פרסום‬</h2>
+<div class="list">
+<div class="item in" style="--i:0"><p class="itext">‫<b>2 קליפים</b> עם מסך סיום ניאון וצלילים מקוריים.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:1"><p class="itext">‫<b>פוסטים ל־5 רשתות:</b> טיקטוק, אינסטגרם, X, יוטיוב ופייסבוק.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:2"><p class="itext">‫<b>6 מיילים לעיתונאים</b> באתרי גיימינג אמריקאיים, ועוד 2 טפסים: ל־Geektime ולאתר חדשות אוסטרלי.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:3"><p class="itext">‫<b>12 הודעות ליוצרי תוכן</b> בארה"ב, וערכת עיתונות באתר.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:4"><p class="itext">‫<b>חסרו:</b> רדיט (החשבון לא מחומם) ואינסטגרם (החשבון הושבת).‬</p><div class="dot bad"></div></div>
+</div>
+</div>
+</div>
+<aside>הקליפים: hook ו־arc. העיתונאים: Kotaku, PC Gamer, Dexerto, GamesRadar+, Gizmodo ו־FOX 13; הטפסים: Geektime ו־Newcastle Weekly. בלי פרסום ממומן: המחקר סימן את הנושא בצהוב, כי זה מותג אמיתי. אין לנו עדיין מספרים לפי ערוץ, אז אי אפשר להגיד מה מכל אלה הביא שחקנים. זה הדבר הראשון שהאדמין החדש צריך לענות עליו.</aside>
+</section>
+
+<section id="worked">
+<p class="eyebrow">‫רטרו: מה עבד‬</p>
+<h2>‫מה עבד ונשמר‬</h2>
+<div class="cards">
+<div class="card in" style="--i:1"><h3>‫כללי הקליפים נשמרו‬</h3><p class="cardtext">‫כל תיקון על הקליף הראשון נכנס לסקיל. הקליף השני נבנה לפיהם ודרש הרבה פחות סבבים.‬</p></div>
+<div class="card in" style="--i:0"><h3>‫מחקר לפני הבנייה‬</h3><p class="cardtext">‫קבע את הזווית ("13 שנה, ויום חופש אחד") ואת הקו האדום של המותג. כל הטקסט השיווקי נשען עליו.‬</p></div>
+<div class="card in" style="--i:3"><h3>‫השרת עמד בעומס‬</h3><p class="cardtext">‫בדיקת עומס, הגבלת בקשות ותקרת חיוב לפני ההשקה. אפס תקלות ביום עצמו.‬</p></div>
+<div class="card in" style="--i:2"><h3>‫שליחה עם אישור לכל מייל‬</h3><p class="cardtext">‫טיוטות בג'ימייל, שנבדקו אחת־אחת ונשלחו רק אחרי אישור. 20 פניות ביום אחד.‬</p></div>
+</div>
+<aside>ארבעת הדברים האלה נשארים בתהליך כמו שהם.</aside>
+</section>
+
+<section id="notworked" class="alt">
+<p class="eyebrow">‫רטרו: מה לא עבד‬</p>
+<h2>‫מה לא עבד‬</h2>
+<div class="list big">
+<div class="item in" style="--i:0"><p class="itext">‫<b>החשבונות ברשתות לא היו מוכנים.</b> אינסטגרם הושבת ורדיט לא היה מחומם, אז ההשקה רצה בלי שניהם.‬</p><div class="dot bad"></div></div>
+<div class="item in" style="--i:1"><p class="itext">‫<b>הקליף הראשי לקח 12 סבבים,</b> ורובם היו על המבנה: סדר הסצנות, הכיתובים ומה רואים.‬</p><div class="dot bad"></div></div>
+<div class="item in" style="--i:2"><p class="itext">‫<b>הכניסות שלנו לכלכו את הנתונים.</b> הסימון למכשירים שלנו היה קיים, אבל לא הופעל בכל דפדפן. נדרשו שני ניקויים ידניים.‬</p><div class="dot bad"></div></div>
+<div class="item in" style="--i:3"><p class="itext">‫<b>הסקופ היה גדול מדי.</b> עיר בתלת־ממד, שני מסלולים, מיני־משחקים ומרדפים: כמעט 3 ימים במקום 10 שעות.‬</p><div class="dot bad"></div></div>
+<div class="item in" style="--i:4"><p class="itext">‫<b>השליטה בטלפון עברה 6 סבבים</b> של שינויים עד שהרגישה טוב, רובם ביום שלפני ההשקה.‬</p><div class="dot bad"></div></div>
+</div>
+<aside>אף אחד מאלה לא הפיל את ההשקה, אבל כל אחד עלה זמן או חשיפה.</aside>
+</section>
+
+<section id="changes" class="sun">
+<p class="eyebrow">‫המשחק הבא‬</p>
+<h2>‫מה משנים במשחק הבא‬</h2>
+<div class="list big six">
+<div class="item in" style="--i:0"><p class="itext">‫<b>סקופ ממוקד:</b> הסקופ של המשחק היה מוגזם. המשחק הבא קטן וממוקד יותר, גם בפיתוח וגם בחוויה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:1"><p class="itext">‫<b>ניסוי עם מכניקה מוכרת:</b> המשחק הבא נבנה על מכניקה ידועה ואהובה.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:2"><p class="itext">‫<b>הומור וקלילות:</b> הומור על האירוע או כזה שנולד ממנו, לאורך כל המשחק.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:3"><p class="itext">‫<b>פתיחה שמרשימה:</b> חצי מהשחקנים נשרו בשלב הראשון. הדקה הראשונה חייבת להרשים ולגרום להמשיך.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:4"><p class="itext">‫<b>רגעי היילייט מתוכננים מראש:</b> לפני הבנייה מחליטים על רגע ש<b>שווה לשתף</b>, על <b>סצנת הפתיחה</b> ועל ה<b>סצנה שתפתח את הסרטונים</b>.‬</p><div class="dot"></div></div>
+<div class="item in" style="--i:5"><p class="itext">‫<b>ריצה קצרה שרוצים לשחק שוב:</b> ריצה קצרה, עם ניקוד שמזמין עוד ניסיון.‬</p><div class="dot"></div></div>
+</div>
+<aside>שש ההחלטות למשחק הבא, מהרטרו של Nice City.</aside>
+</section>
+
+<section id="next">
+<p class="eyebrow">‫מה הלאה‬</p>
+<h2>‫הצעדים הבאים, ושאלות לדיון‬</h2>
+<div class="cards three">
+<div class="card in" style="--i:2"><p class="tag">‫מוצר‬</p><h3>‫המשחק הבא‬</h3><p class="cardtext">‫לבחור אירוע ומכניקה מוכרת, ולבנות משחק קטן וממוקד לפי ההחלטות מהשקופית הקודמת.‬</p></div>
+<div class="card in" style="--i:1"><p class="tag">‫נתונים‬</p><h3>‫אדמין חדש‬</h3><p class="cardtext">‫מקטעים לפי נושא, שחקנים לפי ערוץ, נטישה ואחוז סיום לכל שלב.‬</p></div>
+<div class="card in" style="--i:0"><p class="tag">‫הפצה‬</p><h3>‫לחבר את הסוכנים לרשתות‬</h3><p class="cardtext">‫פרסום אוטומטי בטיקטוק, באינסטגרם, ב־X, בפייסבוק וביוטיוב, ושליחת מיילים לעיתונאים וליוצרים.‬</p></div>
+</div>
+<div class="list">
+<div class="item in" style="--i:3"><p class="itext">‫<b>לדיון:</b> מה האירוע הבא, ואיזו מכניקה מתאימה לו.‬</p><div class="dot go"></div></div>
+<div class="item in" style="--i:4"><p class="itext">‫<b>לדיון:</b> פרסומות באתר, דרך גוגל או דרך רשת פרסום מהירה יותר.‬</p><div class="dot go"></div></div>
+</div>
+<aside>הרשימה המלאה ב־BACKLOG.md. כאן רק שלושת הצעדים הגדולים ושתי שאלות שכדאי להחליט עליהן יחד. הרשתות לפרסומות: AdSense או Adsterra.</aside>
+</section>
+</body></html>
