@@ -69,8 +69,28 @@ export function initAnalytics(opts: { slug: string; version: string; lang: strin
     const a = (e.target as Element | null)?.closest?.('.tsgc [data-network]');
     if (a) track('follow_click', { network: a.getAttribute('data-network') || '', where: 'columns' });
   });
-  window.addEventListener('error', (e) => track('error', { msg: String(e.message || '').slice(0, 200), where: `${(e.filename || '').split('/').pop()}:${e.lineno}` }));
-  window.addEventListener('unhandledrejection', (e) => track('error', { msg: String((e as PromiseRejectionEvent).reason || '').slice(0, 200), where: 'promise' }));
+  // br: which browser the error came from. The launch-day errors (2026-11-19: "Script error." and window.ethereum,
+  // not our code) came from a phone browser that injects its own scripts, and players there stalled before stage 1;
+  // without the browser name we could not tell which app's browser it was.
+  const br = browserOf(navigator.userAgent);
+  window.addEventListener('error', (e) => track('error', { br, msg: String(e.message || '').slice(0, 200), where: `${(e.filename || '').split('/').pop()}:${e.lineno}` }));
+  window.addEventListener('unhandledrejection', (e) => track('error', { br, msg: String((e as PromiseRejectionEvent).reason || '').slice(0, 200), where: 'promise' }));
+}
+
+/** The browser, named by the app whose built-in browser it is when there is one (those inject scripts and break most). */
+export function browserOf(ua: string): string {
+  const inApp: [RegExp, string][] = [
+    [/Instagram/i, 'instagram'], [/FBAN|FBAV|FB_IAB|FBIOS/i, 'facebook'], [/musical_ly|BytedanceWebview|TikTok/i, 'tiktok'],
+    [/\bLine\//i, 'line'], [/Snapchat/i, 'snapchat'], [/Twitter/i, 'x'], [/LinkedInApp/i, 'linkedin'], [/Telegram/i, 'telegram'],
+    [/WhatsApp/i, 'whatsapp'], [/GSA\//i, 'google-app'], [/MetaMask|Trust|CoinbaseWallet|Binance|OKApp|TokenPocket/i, 'wallet'],
+  ];
+  for (const [re, name] of inApp) if (re.test(ua)) return `app:${name}`;
+  if (/SamsungBrowser/i.test(ua)) return 'samsung';
+  if (/Edg\//i.test(ua)) return 'edge';
+  if (/Firefox|FxiOS/i.test(ua)) return 'firefox';
+  if (/CriOS|Chrome/i.test(ua)) return 'chrome';
+  if (/Safari/i.test(ua)) return 'safari';
+  return 'other';
 }
 
 export function setScreen(name: string): void { lastScreen = name; }

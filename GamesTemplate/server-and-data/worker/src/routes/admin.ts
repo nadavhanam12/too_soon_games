@@ -156,10 +156,13 @@ async function stats(ctx: Ctx, game: string): Promise<Response> {
 
 /** The analytics filter: the time window, without the test users that were cleaned out of D1 (migrations/0003). */
 async function windowSql(ctx: Ctx, days: number, hours: number | null): Promise<string> {
-  // their events stay in Analytics Engine, so leave them out here
-  const ex = await ctx.env.DB.prepare('SELECT user_id FROM excluded_users').all<{ user_id: string }>();
-  const notExcluded = ex.results.length ? ` AND blob3 NOT IN (${ex.results.map((r) => sqlStr(r.user_id)).join(',')})` : '';
-  return `timestamp > NOW() - INTERVAL '${hours ?? days}' ${hours ? 'HOUR' : 'DAY'}${notExcluded}`;
+  // their events stay in Analytics Engine, so leave them out here. By the first 8 characters of the id (a random
+  // UUID: a false match is about one in 4 billion): the full ids passed the SQL API's 10,000-character limit at 249
+  // excluded users and every game's stats failed (2026-11-24). Crawlers recorded before the server dropped them
+  // (routes/events.ts) are left out by device instead of by id.
+  const ex = await ctx.env.DB.prepare('SELECT DISTINCT substr(user_id, 1, 8) AS p FROM excluded_users').all<{ p: string }>();
+  const notExcluded = ex.results.length ? ` AND substring(blob3, 1, 8) NOT IN (${ex.results.map((r) => sqlStr(r.p)).join(',')})` : '';
+  return `timestamp > NOW() - INTERVAL '${hours ?? days}' ${hours ? 'HOUR' : 'DAY'} AND blob7 != 'bot'${notExcluded}`;
 }
 
 /**

@@ -23,7 +23,12 @@ export function ac(): AudioContext {
 // which also brings it back after iOS interrupts it (a call, the app in the background).
 const GESTURES = ['pointerdown', 'pointerup', 'touchend', 'click', 'keydown'] as const;
 export function unlockAudio(): void {
-  const wake = (): void => { const c = ac(); if (c.state !== 'running') void c.resume(); };
+  const wake = (): void => {
+    const c = ac();
+    // resume() rejects when the phone will not hand over the audio device (a call, another app playing). That is
+    // expected and harmless: the next gesture tries again. Uncaught, it was reported as a game error (2026-11-21).
+    if (c.state !== 'running') c.resume().catch(() => { /* expected, see above */ });
+  };
   for (const e of GESTURES) window.addEventListener(e, wake, { capture: true, passive: true });
 }
 // Pitch jitter for sounds. Math.random, not the seeded rand(): the music sequencer calls this on real-time timers,

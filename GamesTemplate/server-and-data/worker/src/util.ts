@@ -86,11 +86,28 @@ export function nick(v: unknown): string | null {
 
 // ---------- request context ----------
 
-type CfProps = { country?: string; city?: string } | undefined;
+type CfProps = { country?: string; city?: string; asn?: number } | undefined;
 
-export function deviceOf(ua: string): Ctx['device'] {
+/**
+ * Networks that host crawlers, not people: Google (search rendering, Lighthouse) and the big clouds. Since the launch
+ * most visits to the site's pages came from Raleigh, US: Google's crawler rendering the page as a phone (412x732,
+ * dpr 2.6) or a 1024x1024 screen, reading /terms/ and /privacy/ around the clock, never starting a game. Some of them
+ * sent a plain phone user-agent, so the user-agent alone missed them (2026-11-24).
+ */
+const CRAWLER_ASNS = new Set([
+  15169, 396982, 19527, // Google, Google Cloud
+  16509, 14618, // Amazon AWS
+  8075, // Microsoft / Azure
+  14061, // DigitalOcean
+  24940, // Hetzner
+  16276, // OVH
+  63949, // Linode / Akamai
+]);
+
+export function deviceOf(ua: string, asn?: number): Ctx['device'] {
   const u = ua.toLowerCase();
-  if (/bot|crawler|spider|preview|facebookexternalhit|whatsapp|telegram|slack|twitterbot/.test(u)) return 'bot';
+  if (asn !== undefined && CRAWLER_ASNS.has(asn)) return 'bot';
+  if (/bot|crawler|spider|preview|facebookexternalhit|whatsapp|telegram|slack|twitterbot|google-|mediapartners|headless|lighthouse|ptst|gtmetrix|pingdom|prerender/.test(u)) return 'bot';
   if (/ipad|tablet|(android(?!.*mobile))/.test(u)) return 'tablet';
   if (/mobi|iphone|android/.test(u)) return 'phone';
   return 'desktop';
@@ -105,7 +122,7 @@ export function makeCtx(req: Request, env: Env, ec: ExecutionContext): Ctx {
     origin: req.headers.get('origin'),
     country: (cf?.country || '').toUpperCase(),
     city: cf?.city || '',
-    device: deviceOf(req.headers.get('user-agent') || ''),
+    device: deviceOf(req.headers.get('user-agent') || '', cf?.asn),
     ip: req.headers.get('cf-connecting-ip') || '0.0.0.0',
     now: new Date().toISOString(),
     waitUntil: (p) => ec.waitUntil(p),
