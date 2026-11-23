@@ -3,6 +3,7 @@
 עותק של המצגת "Nice City: סיכום הריליס" (2026-11-24), שנבנתה כמצגת Slides ב־claude.ai.
 המצגת החיה: https://claude.ai/artifact/8HciDz2QoLEKHCADnueDmL (פרטית, צריך לשתף מתפריט Share).
 
+- `Nice-City-release-recap.pdf`: המצגת כ־PDF של 12 עמודים, לשליחה בווצאפ. נבנה מאותו רינדור מקומי שמתנהג כמו Slides.
 - `preview.html`: פותחים בדפדפן ורואים את כל 12 השקופיות אחת מתחת לשנייה (הגופן נטען מ־Google Fonts).
 - `project/`: קובצי המקור של המצגת (`deck.json`, `deck.css` ושקופית לכל קובץ ב־`slides/`).
 - `img/`: התמונות שבשקופיות. במקור הן נטענות מכתובות `/_blob/...` של המצגת; ב־`preview.html` הן מוחלפות בקבצים האלה.
