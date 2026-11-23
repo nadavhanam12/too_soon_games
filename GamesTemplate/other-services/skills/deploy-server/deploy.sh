@@ -118,8 +118,14 @@ if [ -z "$URL" ]; then
 fi
 [ -n "$URL" ] || { warn "could not detect the deployed URL - run: node test/smoke.mjs https://toosoon-api.<account>.workers.dev"; exit 0; }
 echo "  url: $URL"
-GOT="$(curl -s "$URL/v1/version" || true)"
+# a new deployment takes a few seconds to reach every edge: the first answers can still be the old version
+# (twice on 2026-11-24 the check ran too early and failed a good deploy), so ask again for up to 30 s
+for i in 1 2 3 4 5 6; do
+  GOT="$(curl -s "$URL/v1/version" || true)"
+  printf '%s' "$GOT" | grep -q "\"$NEW\"" && break
+  sleep 5
+done
 echo "  /v1/version → $GOT"
-printf '%s' "$GOT" | grep -q "\"$NEW\"" || fail "deployed version is not $NEW. Rollback: npx wrangler rollback"
+printf '%s' "$GOT" | grep -q "\"$NEW\"" || fail "deployed version is not $NEW after 30 s. Rollback: npx wrangler rollback"
 ADMIN_KEY="$(devvar ADMIN_KEY)" node test/smoke.mjs "$URL" || fail "smoke test failed against $URL. Rollback: npx wrangler rollback"
 echo; echo "[deploy] done: $CUR → $NEW at $URL"

@@ -136,22 +136,6 @@
       "url": "http://127.0.0.1:5188"
     },
     {
-      "name": "admin-preview-8787",
-      "runtimeExecutable": "node",
-      "runtimeArgs": [
-        "GamesTemplate/server-and-data/worker/node_modules/wrangler/bin/wrangler.js",
-        "dev",
-        "--config",
-        "GamesTemplate/server-and-data/worker/wrangler.toml",
-        "--port",
-        "8787",
-        "--env-file",
-        "C:/Users/PC/AppData/Local/Temp/claude/24f0285018b46ca0/6a989093-a32a-4204-95ea-d1702097f00d/scratchpad/preview.vars"
-      ],
-      "port": 8787,
-      "url": "http://127.0.0.1:8787"
-    },
-    {
       "name": "site-local-api",
       "runtimeExecutable": "node",
       "runtimeArgs": [

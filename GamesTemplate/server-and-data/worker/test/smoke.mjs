@@ -151,6 +151,13 @@ r = await call('POST', `/v1/games/never-registered-x/events`, { userId: user, ve
 check('events for an unknown game → 404', r.status === 404, JSON.stringify(r.data));
 r = await call('DELETE', `/v1/admin/games/${game2}`, undefined, adm);
 check('admin: delete game B', r.status === 200, JSON.stringify(r.data));
+// the two smoke players out of the live data (their users rows; their events stay excluded)
+for (const u of [user, user2]) {
+  r = await call('DELETE', `/v1/admin/users/${u}?reason=${encodeURIComponent('smoke test player')}`, undefined, adm);
+  check('admin: remove smoke player', r.status === 200 && r.data.excluded === true, JSON.stringify(r.data));
+}
+r = await call('DELETE', `/v1/admin/users/${user}`, undefined, { 'x-admin-key': 'wrong' });
+check('admin: remove user without key → 401', r.status === 401);
 
 console.log(failed ? `\n${failed} FAILED` : '\nall passed');
 process.exit(failed ? 1 : 0);

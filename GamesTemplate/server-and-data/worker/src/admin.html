@@ -6,36 +6,53 @@
 <meta name="robots" content="noindex">
 <title>Too Soon Games · אדמין</title>
 <style>
-:root{--bg:#140b24;--surface:#221440;--ink:#fff;--muted:#b9a9d9;--magenta:#ff4fd8;--violet:#8a3cff;--accent:#ffc400;--ok:#3ddc84;--bad:#ff5c7a;color-scheme:dark}
+:root{--bg:#140b24;--surface:#221440;--card:#1b1036;--line:#2e1f52;--ink:#fff;--muted:#b9a9d9;--magenta:#ff4fd8;--violet:#8a3cff;--accent:#ffc400;--ok:#3ddc84;--bad:#ff5c7a;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Rubik,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid #2e1f52}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
 header h1{font-size:18px;margin:0;background:linear-gradient(135deg,var(--magenta),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 header .sp{flex:1}
-select,input,button{font:inherit;border-radius:999px;border:1px solid #3a2a66;background:#1b1036;color:var(--ink);padding:8px 14px}
+select,input,button{font:inherit;border-radius:999px;border:1px solid #3a2a66;background:var(--card);color:var(--ink);padding:8px 14px}
 button{cursor:pointer;background:var(--accent);color:#1a1200;border:0;font-weight:700}
 button.ghost{background:transparent;border:1px solid #3a2a66;color:var(--muted)}
 button.danger{background:var(--bad);color:#fff}
-main{padding:16px;max-width:1200px;margin:0 auto;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-section{background:var(--surface);border-radius:20px;padding:16px;min-width:0}
-section.wide{grid-column:1/-1}
-h2{font-size:15px;margin:0 0 10px;color:var(--muted);font-weight:700}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.tile{background:#1b1036;border-radius:14px;padding:12px}
+main{padding:16px;max-width:1200px;margin:0 auto;display:grid;gap:16px}
+/* a topic: a collapsible block of cards */
+details.topic{background:var(--surface);border-radius:20px;padding:4px 16px 16px}
+details.topic>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 0;font-size:17px;font-weight:700}
+details.topic>summary::-webkit-details-marker{display:none}
+details.topic>summary::before{content:"◂";color:var(--muted);transition:transform .15s}
+details.topic[open]>summary::before{transform:rotate(-90deg)}
+details.topic>summary small{color:var(--muted);font-weight:400;font-size:13px}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border-radius:14px;padding:14px;min-width:0}
+.card.wide{grid-column:1/-1}
+h3{font-size:14px;margin:0 0 10px;color:var(--muted);font-weight:700}
+h3 small{font-weight:400}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.tile{background:var(--card);border-radius:14px;padding:12px}
+.card .tile{background:var(--surface)}
 .tile b{display:block;font-size:26px;line-height:1.1}
-.tile span{color:var(--muted);font-size:12px}
-.funnel div{display:grid;grid-template-columns:130px 1fr 60px 52px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.tile span{color:var(--muted);font-size:12px;display:block}
+.tile i{font-style:normal;font-size:12px;font-weight:700}
+.up{color:var(--ok)}.down{color:var(--bad)}.flat{color:var(--muted)}
+.funnel div{display:grid;grid-template-columns:110px 1fr 60px 52px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
 .bar{height:14px;border-radius:7px;background:linear-gradient(90deg,var(--magenta),var(--violet))}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:right;padding:6px 4px;border-bottom:1px solid #2e1f52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 th{color:var(--muted);font-weight:700}
 .muted{color:var(--muted)}
+.note{color:var(--muted);font-size:12px;margin-top:8px}
 .err{color:var(--bad);font-size:13px;white-space:pre-wrap}
 svg{width:100%;height:120px;display:block}
+.heat{display:grid;grid-template-columns:28px repeat(24,1fr);gap:2px;font-size:10px;color:var(--muted)}
+.heat div{aspect-ratio:1;border-radius:3px;background:var(--magenta)}
+.heat span{display:flex;align-items:center;justify-content:center}
 #login{max-width:360px;margin:80px auto;background:var(--surface);padding:24px;border-radius:20px;text-align:center}
 #login input{width:100%;margin:12px 0}
 [hidden]{display:none!important}
-body.is-site section.g,body:not(.is-site) section.s{display:none}
+body.is-site .g,body:not(.is-site) .s{display:none!important}
+@media (max-width:600px){main{padding:12px}.cards{grid-template-columns:1fr}.funnel div{grid-template-columns:90px 1fr 50px 40px}}
 </style>
 </head>
 <body>
@@ -55,49 +72,107 @@ body.is-site section.g,body:not(.is-site) section.s{display:none}
   <button id="refresh" class="ghost">רענן</button>
   <span class="sp"></span>
   <button id="newGame" class="ghost">+ משחק</button>
-  <button id="emails" class="ghost" title="מי שנרשם בכרטיס בעמוד הבית; רק notify=1 מקבלים מייל">הורד נרשמים (CSV)</button>
+  <button id="emails" class="ghost s" title="מי שנרשם בכרטיס בעמוד הבית; רק notify=1 מקבלים מייל">הורד נרשמים (CSV)</button>
   <button id="logout" class="ghost">יציאה</button>
 </header>
 <main>
-  <section class="wide"><h2>סיכום</h2><div class="tiles" id="tiles"></div></section>
-  <section class="wide"><h2>נרשמים <span class="muted" id="signupNote">· מכרטיס ההרשמה בעמוד הבית, לכל האתר (לא לפי משחק)</span></h2><table id="signups"></table></section>
-  <section class="s wide"><h2>האתר עצמו <span class="muted">· הדפים של האתר בלבד, לא מה שקורה בתוך המשחקים. "פתחו משחק" ו"נטשו" נספרים מאז שהתחלנו למדוד דפים</span></h2><div class="muted" id="siteNote" style="font-size:13px"></div></section>
-  <section class="s"><h2>לאיזה משחק נכנסו מהאתר</h2><table id="sTo"></table></section>
-  <section class="s"><h2>מאיפה בעמוד לחצו על משחק</h2><table id="sWhere"></table></section>
-  <section class="s"><h2>הגיעו לאתר מתוך משחק</h2><table id="sFrom"></table></section>
-  <section class="s"><h2>מאיפה הגיעו לאתר <span class="muted">· ערוץ</span></h2><table id="sChannels"></table></section>
-  <section class="s"><h2>עמוד ראשון בביקור</h2><table id="sLanding"></table></section>
-  <section class="s"><h2>עמודים שנצפו</h2><table id="sPages"></table></section>
-  <section class="s"><h2>שיתוף מהאתר</h2><table id="sShare"></table></section>
-  <section class="g"><h2>משפך <span class="muted" id="funnelNote"></span></h2><div class="funnel" id="funnel"></div></section>
-  <section class="g wide"><h2>ערוצים <span class="muted">· UTM, ומקור שרשרת השיתוף (k = הגיעו משיתוף חלקי התחילו)</span></h2><table id="channels"></table></section>
-  <section><h2>ביקורים ליום</h2><svg id="daily" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="muted" id="dailyNote" style="font-size:12px"></div></section>
-  <section><h2>מדינות</h2><table id="countries"></table></section>
-  <section class="g"><h2>ערים</h2><table id="cities"></table></section>
-  <section><h2>מכשירים</h2><table id="devices"></table></section>
-  <section class="g"><h2>שיתוף לפי ערוץ</h2><table id="share"></table></section>
-  <section class="g"><h2>הפסדים לפי שלב</h2><table id="over"></table></section>
-  <section class="g"><h2>הפניות (מי הביא חברים)</h2><table id="referrals"></table></section>
-  <section><h2>עקבו אחרינו</h2><table id="follows"></table></section>
-  <section class="g wide"><h2>שגיאות אחרונות</h2><table id="errors"></table></section>
-  <section class="g wide"><h2>לידרבורד <span class="muted">(מחיקה = טרול, בלי אישור נוסף)</span></h2><table id="board"></table></section>
-  <section class="wide"><h2>כל האירועים בטווח</h2><table id="counts"></table></section>
+  <!-- ===== both pages ===== -->
+  <details class="topic" data-t="summary" open><summary>סיכום <small id="prevNote"></small></summary>
+    <div class="tiles" id="tiles"></div>
+    <div class="err" id="aeErr"></div>
+  </details>
+
+  <!-- ===== the studio site ===== -->
+  <details class="topic s" data-t="s-traffic" open><summary>תנועה <small>· מי הגיע לאתר ומאיפה</small></summary><div class="cards">
+    <div class="card wide"><h3>ביקורים ליום</h3><svg id="sDaily" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="note" id="sDailyNote"></div></div>
+    <div class="card wide"><h3>איכות לפי ערוץ <small>· כמה מהביקורים מכל ערוץ פתחו משחק</small></h3><table id="sQuality"></table></div>
+    <div class="card"><h3>עמוד ראשון בביקור</h3><table id="sLanding"></table></div>
+    <div class="card"><h3>מדינות</h3><table id="sCountries"></table></div>
+    <div class="card"><h3>מכשירים</h3><table id="sDevices"></table></div>
+    <div class="card wide"><h3>מתי מגיעים <small>· ביקורים לפי יום ושעה, שעון ישראל</small></h3><div class="heat" id="sHeat"></div></div>
+  </div></details>
+
+  <details class="topic s" data-t="s-behavior" open><summary>התנהגות באתר <small>· מה עשו בדפים</small></summary><div class="cards">
+    <div class="card"><h3>עמודים שנצפו</h3><table id="sPages"></table></div>
+    <div class="card"><h3>מאיפה בעמוד לחצו על משחק</h3><table id="sWhere"></table></div>
+    <div class="card"><h3>לאיזה משחק נכנסו מהאתר</h3><table id="sTo"></table></div>
+  </div></details>
+
+  <details class="topic s" data-t="s-cross" open><summary>בין האתר למשחקים <small>· מי חוזר, מי משחק בעוד משחק</small></summary><div class="cards">
+    <div class="card wide"><h3>חזרה <small>· באתר או בכל משחק</small></h3><div class="tiles" id="sRet"></div><div class="note" id="sRetNote"></div></div>
+    <div class="card"><h3>הגיעו לאתר מתוך משחק</h3><table id="sFrom"></table></div>
+    <div class="card"><h3>שיחקו בכמה משחקים</h3><table id="sCross"></table></div>
+  </div></details>
+
+  <details class="topic s" data-t="s-community" open><summary>קהילה <small>· הרשמה, עוקבים ושיתוף</small></summary><div class="cards">
+    <div class="card wide"><h3>הרשמה</h3><div class="tiles" id="sSignupTiles"></div></div>
+    <div class="card wide"><h3>נרשמים <small class="muted" id="signupNote"></small></h3><table id="signups"></table></div>
+    <div class="card"><h3>עקבו אחרינו</h3><table id="sFollows"></table></div>
+    <div class="card"><h3>שיתוף מהאתר</h3><table id="sShare"></table></div>
+  </div></details>
+
+  <!-- ===== a game ===== -->
+  <details class="topic g" data-t="g-funnel" open><summary>משפך ושיעורים <small>· מהביקור ועד שיתוף</small></summary><div class="cards">
+    <div class="card"><h3>משפך <small id="funnelNote"></small></h3><div class="funnel" id="funnel"></div></div>
+    <div class="card"><h3>שיעורים <small>· לפי ביקורים</small></h3><div class="tiles" id="rates"></div></div>
+  </div></details>
+
+  <details class="topic g" data-t="g-stages" open><summary>שלבים <small>· איפה מצליחים ואיפה נופלים</small></summary><div class="cards">
+    <div class="card wide"><h3>ניצחון לפי שלב <small>· "הגיעו לשלב" = מתוך מי שהתחיל משחק</small></h3><table id="stages"></table><div class="note">השלב האחרון נספר לפי "סיים משחק". "ניסו שוב" = לחצו "נסה שוב מהשלב" אחרי הפסד בו, מתוך מי שהפסיד. זמן הפסד = זמן משחק עד ההפסד.</div></div>
+  </div></details>
+
+  <details class="topic g" data-t="g-engage" open><summary>חזרה ומעורבות <small>· כמה זמן נשארים והאם חוזרים</small></summary><div class="cards">
+    <div class="card wide"><h3>חזרה ואורך ביקור</h3><div class="tiles" id="engage"></div><div class="note" id="engageNote"></div></div>
+    <div class="card wide"><h3>מתי משחקים <small>· ביקורים לפי יום ושעה, שעון ישראל</small></h3><div class="heat" id="heat"></div></div>
+  </div></details>
+
+  <details class="topic g" data-t="g-sources" open><summary>מקורות <small>· מאיפה השחקנים הגיעו</small></summary><div class="cards">
+    <div class="card wide"><h3>ערוצים <small>· התחילו, סיימו ושיתפו מתוך הביקורים של כל ערוץ. k = הגיעו משיתוף חלקי התחילו</small></h3><table id="channels"></table></div>
+    <div class="card wide"><h3>ביקורים ליום</h3><svg id="daily" viewBox="0 0 600 120" preserveAspectRatio="none"></svg><div class="note" id="dailyNote"></div></div>
+    <div class="card"><h3>מדינות</h3><table id="countries"></table></div>
+    <div class="card"><h3>ערים</h3><table id="cities"></table></div>
+    <div class="card"><h3>מכשירים</h3><table id="devices"></table></div>
+  </div></details>
+
+  <details class="topic g" data-t="g-viral" open><summary>ויראליות <small>· שיתוף והבאת חברים</small></summary><div class="cards">
+    <div class="card wide"><h3>מחזור ויראלי <small>· כמה זמן מהביקור הראשון של מי ששיתף ועד שחבר הגיע מהקישור שלו</small></h3><div class="tiles" id="cycle"></div><div class="note" id="cycleNote"></div></div>
+    <div class="card"><h3>שיתוף לפי ערוץ</h3><table id="share"></table></div>
+    <div class="card"><h3>מי הביא חברים</h3><table id="referrals"></table></div>
+    <div class="card"><h3>עקבו אחרינו</h3><table id="follows"></table></div>
+  </div></details>
+
+  <details class="topic g" data-t="g-board" open><summary>לידרבורד <small>· מחיקה = טרול, בלי אישור נוסף</small></summary>
+    <table id="board"></table>
+  </details>
+
+  <!-- ===== both pages ===== -->
+  <details class="topic" data-t="tech"><summary>טכני <small>· שגיאות וכל האירועים</small></summary><div class="cards">
+    <div class="card g"><h3>שגיאות לפי דפדפן <small>· שם הדפדפן נשמר מ־24.11; "?" = שגיאה ישנה</small></h3><table id="errBrowsers"></table></div>
+    <div class="card wide g"><h3>שגיאות אחרונות</h3><table id="errors"></table></div>
+    <div class="card wide"><h3>כל האירועים בטווח</h3><table id="counts"></table></div>
+  </div></details>
 </main>
 </div>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
-const KEY='tsg_admin_key';
-let key=null;try{key=sessionStorage.getItem(KEY);}catch{}
+const KEY='tsg_admin_key',OPEN='tsg_admin_open';
+let key=null;try{key=sessionStorage.getItem(KEY);}catch{/* storage blocked: log in every time */}
 const api=async(path,opt={})=>{
   const r=await fetch(path,{...opt,headers:{'content-type':'application/json','x-admin-key':key||'',...(opt.headers||{})}});
   if(r.status===401){logout('מפתח שגוי');throw new Error('unauthorized');}
-  if(!r.ok){let m=r.status+'';try{m=(await r.json()).message||m;}catch{}throw new Error(m);}
+  if(!r.ok){let m=r.status+'';try{m=(await r.json()).message||m;}catch{/* not json: keep the status */}throw new Error(m);}
   return r.status===204?null:r.json();
 };
-function logout(msg){key=null;try{sessionStorage.removeItem(KEY);}catch{}$('#app').hidden=true;$('#login').hidden=false;$('#loginErr').textContent=msg||'';}
-async function login(k){key=k;try{await api('/v1/admin/games');}catch(e){return;}try{sessionStorage.setItem(KEY,k);}catch{}$('#login').hidden=true;$('#app').hidden=false;await loadGames();}
+// which topics are open: remembered per browser (a convenience; without storage every topic keeps its default)
+let openState={};try{openState=JSON.parse(localStorage.getItem(OPEN)||'{}');}catch{/* storage blocked or bad JSON */}
+for(const d of document.querySelectorAll('details.topic')){
+  const t=d.dataset.t;if(t in openState)d.open=openState[t];
+  d.addEventListener('toggle',()=>{openState[t]=d.open;try{localStorage.setItem(OPEN,JSON.stringify(openState));}catch{/* storage blocked */}});
+}
+function logout(msg){key=null;try{sessionStorage.removeItem(KEY);}catch{/* storage blocked */}$('#app').hidden=true;$('#login').hidden=false;$('#loginErr').textContent=msg||'';}
+async function login(k){key=k;try{await api('/v1/admin/games');}catch(e){return;}try{sessionStorage.setItem(KEY,k);}catch{/* storage blocked */}$('#login').hidden=true;$('#app').hidden=false;await loadGames();}
 $('#go').onclick=()=>login($('#key').value.trim());
 $('#key').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click();});
 $('#logout').onclick=()=>logout('');
@@ -110,18 +185,65 @@ $('#newGame').onclick=async()=>{
   const minDurationS=Number(prompt('זמן משחק מינימלי בשניות (0 = בלי בדיקה):','5'));
   try{await api('/v1/admin/games/'+encodeURIComponent(id),{method:'PUT',body:JSON.stringify({name,maxScore,minDurationS})});await loadGames(id);}catch(e){alert(e.message);}
 };
-// sign-ups: the whole site's list (not per game); the newest 50 on the page, all of them in the CSV
+
+// ---------- helpers ----------
+const fmt=n=>Number(n||0).toLocaleString('en-US');
+const pct=(a,b)=>b?Math.round(a/b*100)+'%':'-';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dur=s=>s==null?'-':s<60?Math.round(s)+' ש׳':Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0')+' דק׳';
+function table(sel,rows,cols,render){
+  const t=$(sel);if(!rows||!rows.length){t.innerHTML='<tr><td class="muted">אין נתונים</td></tr>';return;}
+  t.innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+render(r).map(v=>`<td>${v}</td>`).join('')+'</tr>').join('');
+}
+/** A summary tile; with `prev` it shows the change against the previous period of the same length. */
+function tile(label,value,cur,prev){
+  let d='';
+  if(prev!==undefined&&cur!==undefined){
+    if(!prev&&!cur)d='<i class="flat">—</i>';
+    else if(!prev)d='<i class="up">▲ חדש</i>';
+    else{const c=Math.round((cur-prev)/prev*100);d=c===0?'<i class="flat">= 0%</i>':`<i class="${c>0?'up':'down'}">${c>0?'▲':'▼'} ${Math.abs(c)}%</i>`;}
+  }
+  return `<div class="tile"><b>${value}</b><span>${label}</span>${d}</div>`;
+}
+const tiles=(sel,list)=>{$(sel).innerHTML=list.join('');};
+function bars(sel,noteSel,d){
+  d=d||[];const m=Math.max(1,...d.map(x=>+x.n)),w=600/Math.max(1,d.length);
+  $(sel).innerHTML=d.map((x,i)=>`<rect x="${i*w+1}" y="${120-(+x.n/m*110)}" width="${Math.max(1,w-2)}" height="${+x.n/m*110}" fill="url(#g${sel.slice(1)})"><title>${String(x.day).slice(0,10)}: ${fmt(x.n)}</title></rect>`).join('')+`<defs><linearGradient id="g${sel.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8a3cff"/></linearGradient></defs>`;
+  $(noteSel).textContent=d.length?`${String(d[0].day).slice(0,10)} → ${String(d[d.length-1].day).slice(0,10)}, שיא ${fmt(m)} ביום`:'אין נתונים';
+}
+// weekday × hour in Israel time, from UTC hour buckets
+const WD=['א','ב','ג','ד','ה','ו','ש'];
+const ilParts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jerusalem',weekday:'short',hour:'numeric',hourCycle:'h23'});
+const WDI={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+function heat(sel,rows){
+  const g=Array.from({length:7},()=>Array(24).fill(0));
+  for(const r of rows||[]){
+    const p=ilParts.formatToParts(new Date(String(r.h).replace(' ','T')+'Z'));
+    const wd=WDI[p.find(x=>x.type==='weekday').value],h=+p.find(x=>x.type==='hour').value;
+    g[wd][h]+=+r.v;
+  }
+  const m=Math.max(1,...g.flat());
+  let html='<span></span>'+Array.from({length:24},(_,h)=>`<span>${h%3?'':h}</span>`).join('');
+  g.forEach((row,wd)=>{html+=`<span>${WD[wd]}</span>`+row.map((v,h)=>`<div style="opacity:${v?0.15+0.85*v/m:0.05}" title="${WD[wd]} ${h}:00 · ${v} ביקורים"></div>`).join('');});
+  $(sel).innerHTML=html;
+}
+const PLACE={nav:'תפריט',rail:'כפתור "Play the new game"',fab:'כפתור צף (טלפון)',side:'העמודה הימנית',board:'לוח בפוסט',pinned:'הפוסט המוצמד',feed:'פוסט בפיד',other:'אחר',post:'פוסט'};
+const VIA={more:'"More games" במסך הסיום',footer:'"More games" מתחת למשחק (מחשב)',columns:'העמודות ליד המשחק',game:'לא ידוע (חזרה מהמשחק)'};
 const PROVIDER={email:'אימייל',google:'Google',apple:'Apple'};
+const periodNote=days=>`· החצים: מול ${days.startsWith('h')?days.slice(1)+' השעות':days==='1'?'היום':days+' הימים'} שלפני כן`;
+
+// ---------- sign-ups (the whole site, on the site page only) ----------
 async function loadSignups(){
   try{
     const {rows}=await api('/v1/admin/emails');
     const day=new Date(Date.now()-864e5).toISOString().replace('T',' ').slice(0,19);
     const recent=rows.filter(r=>String(r.created_at).replace('T',' ')>day).length;
-    $('#signupNote').textContent=`· ${fmt(rows.length)} נרשמים, ${fmt(rows.filter(r=>r.notify).length)} רוצים מיילים, ${fmt(recent)} ב־24 השעות האחרונות. לכל האתר, לא לפי משחק`+(rows.length>50?'. מוצגים 50 האחרונים, כולם ב־CSV':'');
+    $('#signupNote').textContent=`· ${fmt(rows.length)} סה"כ, ${fmt(rows.filter(r=>r.notify).length)} רוצים מיילים, ${fmt(recent)} ב־24 השעות האחרונות`+(rows.length>50?'. מוצגים 50 האחרונים, כולם ב־CSV':'');
     table('#signups',rows.slice(0,50),['אימייל','דרך','מאומת','מיילים','מדינה','נרשם'],r=>[
       esc(r.email),esc(PROVIDER[r.provider]||r.provider),r.verified?'כן':'<span class="muted">הוקלד</span>',
       r.notify?'כן':'<span class="muted">הסיר</span>',esc(r.country||''),esc(String(r.created_at).replace('T',' ').slice(0,16))]);
-  }catch(e){$('#signups').innerHTML=`<tr><td><div class="err">${esc(e.message)}</div></td></tr>`;}
+    return rows.length;
+  }catch(e){$('#signups').innerHTML=`<tr><td><div class="err">${esc(e.message)}</div></td></tr>`;return null;}
 }
 $('#emails').onclick=async()=>{
   try{
@@ -129,7 +251,7 @@ $('#emails').onclick=async()=>{
     const cols=['email','provider','verified','notify','country','created_at','unsub_token'];
     const cell=v=>{const s=String(v??'');return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
     const csv=[cols.join(','),...rows.map(r=>cols.map(c=>cell(r[c])).join(','))].join('\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
     a.download='toosoon-signups-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
     alert(`${rows.length} נרשמים, ${rows.filter(r=>r.notify).length} מהם רוצים מיילים`);
   }catch(e){alert(e.message);}
@@ -137,80 +259,134 @@ $('#emails').onclick=async()=>{
 async function loadGames(select){
   const {games}=await api('/v1/admin/games');
   const sel=$('#game');sel.innerHTML='';
-  for(const g of games){const o=document.createElement('option');o.value=g.game_id;o.textContent=`${g.name} (${g.game_id}) · ${g.players} שחקנים`;sel.appendChild(o);}
+  for(const g of games){const o=document.createElement('option');o.value=g.game_id;o.textContent=g.game_id==='site'?'האתר (עמוד ראשי)':`${g.name} (${g.game_id}) · ${g.players} שחקנים`;sel.appendChild(o);}
   if(select)sel.value=select;
   if(!games.length){$('#tiles').innerHTML='<div class="muted">אין משחקים עדיין. לחץ "+ משחק" או פרסם משחק עם /publish-game.</div>';return;}
   await load();
 }
-const fmt=n=>Number(n||0).toLocaleString('en-US');
-const pct=(a,b)=>b?Math.round(a/b*100)+'%':'';
-const PLACE={nav:'תפריט',rail:'כפתור "Play the new game"',fab:'כפתור צף (טלפון)',side:'העמודה הימנית',board:'לוח בפוסט',pinned:'הפוסט המוצמד',feed:'פוסט בפיד',other:'אחר',post:'פוסט'};
-const VIA={more:'"More games" במסך הסיום',footer:'"More games" מתחת למשחק (מחשב)',columns:'העמודות ליד המשחק',game:'לא ידוע (חזרה מהמשחק)'};
-function renderSite(ae){
-  const c=ae.counts||{},v=ae.visits||{},x=ae.crossPlay||{},rt=ae.returning||{};
+
+// ---------- the studio site ----------
+function renderSite(ae,signupTotal){
+  const c=ae.counts||{},v=ae.visits||{},x=ae.crossPlay||{},p=ae.prev||{},rt=ae.retention||{};
   const back=(ae.fromGames||[]).reduce((a,r)=>a+r.visits,0);
-  $('#tiles').innerHTML=[
-    ['ביקורים באתר',fmt(c.session_start)],['אנשים',ae.uniques?fmt(ae.uniques.users):'-'],['צפיות בדפים',fmt(c.page_view)],
-    ['פתחו משחק מהאתר',v.tracked?pct(v.openedGame,v.tracked):'-'],['נטשו (דף אחד, בלי משחק)',v.tracked?pct(v.bounced,v.tracked):'-'],
-    ['הגיעו מתוך משחק',fmt(back)],['שיחקו 2+ משחקים',x.players?`${fmt(x.two+x.threePlus)} (${pct(x.two+x.threePlus,x.players)})`:'-'],
-    ['חזרו ביום אחר',rt.people?`${fmt(rt.returned)} (${pct(rt.returned,rt.people)})`:'-'],['לחיצות Follow',fmt(c.follow_click)],
-  ].map(([l,val])=>`<div class="tile"><b>${val}</b><span>${l}</span></div>`).join('');
-  $('#siteNote').textContent=`${fmt(v.tracked||0)} ביקורים נמדדו לפי דפים בטווח: ${fmt(v.openedGame||0)} פתחו משחק, ${fmt(v.bounced||0)} נטשו. שיחקו 2+ משחקים: מתוך ${fmt(x.players||0)} שחקנים בכל המשחקים, ${fmt(x.two||0)} שיחקו בשניים ו־${fmt(x.threePlus||0)} בשלושה ומעלה. חזרו: אנשים שנראו ביותר מיום אחד, באתר או בכל משחק.`;
-  table('#sTo',ae.toGames,['משחק','לחיצות','ביקורים'],r=>[esc(r.game),fmt(r.n),fmt(r.visits)]);
-  table('#sWhere',ae.toWhere,['מקום בעמוד','לחיצות'],r=>[esc(PLACE[r.place]||r.place||'?'),fmt(r.n)]);
-  table('#sFrom',ae.fromGames,['משחק','דרך','ביקורים'],r=>[esc(r.game),esc(VIA[r.via]||r.via),fmt(r.visits)]);
-  table('#sChannels',ae.channels,['ערוץ','ביקורים'],r=>[esc(r.ch||'(none)'),fmt(r.n)]);
+  const users=ae.uniques?+ae.uniques.users:0;
+  tiles('#tiles',[
+    tile('ביקורים באתר',fmt(c.session_start),c.session_start||0,p.visits),
+    tile('אנשים',fmt(users),users,p.users),
+    tile('צפיות בדפים',fmt(c.page_view),c.page_view||0,p.pageViews),
+    tile('פתחו משחק',`${fmt(v.openedGame)} (${pct(v.openedGame,v.tracked)})`,v.openedGame||0,p.openedGame),
+    tile('נטשו (דף אחד, בלי משחק)',pct(v.bounced,v.tracked)),
+    tile('נרשמו',fmt(c.signup),c.signup||0,p.signups),
+  ]);
+  bars('#sDaily','#sDailyNote',ae.daily);
+  table('#sQuality',ae.channelQuality,['ערוץ','ביקורים','פתחו משחק','אחוז'],r=>[esc(r.ch||'(none)'),fmt(r.visits),fmt(r.openedGame),pct(r.openedGame,r.visits)]);
   table('#sLanding',ae.landing,['עמוד','ביקורים'],r=>[esc(r.page||'(לפני המדידה)'),fmt(r.n)]);
+  table('#sCountries',ae.countries,['מדינה','ביקורים'],r=>[esc(r.country||'?'),fmt(r.n)]);
+  table('#sDevices',ae.devices,['מכשיר','ביקורים'],r=>[esc(r.device),fmt(r.n)]);
+  heat('#sHeat',ae.hourly);
   table('#sPages',ae.pages,['עמוד','צפיות','ביקורים'],r=>[esc(r.page),fmt(r.n),fmt(r.visits)]);
+  table('#sWhere',ae.toWhere,['מקום בעמוד','לחיצות'],r=>[esc(PLACE[r.place]||r.place||'?'),fmt(r.n)]);
+  table('#sTo',ae.toGames,['משחק','לחיצות','ביקורים'],r=>[esc(r.game),fmt(r.n),fmt(r.visits)]);
+  tiles('#sRet',[
+    tile('חזרו למחרת (D1)',`${pct(rt.d1?.back,rt.d1?.base)}`),
+    tile('חזרו ביום ה־7 (D7)',`${pct(rt.d7?.back,rt.d7?.base)}`),
+    tile('חזרו תוך שבוע',`${pct(rt.w7?.back,rt.w7?.base)}`),
+    tile('הגיעו מתוך משחק',fmt(back)),
+  ]);
+  $('#sRetNote').textContent=`D1 מתוך ${fmt(rt.d1?.base)} אנשים שהיום הראשון שלהם בטווח עבר, D7 מתוך ${fmt(rt.d7?.base)}. "היום הראשון" = הראשון בתוך הטווח שבחרת.`;
+  table('#sFrom',ae.fromGames,['משחק','דרך','ביקורים'],r=>[esc(r.game),esc(VIA[r.via]||r.via),fmt(r.visits)]);
+  const one=Math.max(0,(x.players||0)-(x.two||0)-(x.threePlus||0));
+  table('#sCross',x.players?[['משחק אחד',one],['שני משחקים',x.two],['שלושה ומעלה',x.threePlus]]:[],['שיחקו ב־','שחקנים','אחוז'],([l,n])=>[l,fmt(n),pct(n,x.players)]);
+  tiles('#sSignupTiles',[
+    tile('פתחו את ההרשמה',fmt(c.signup_start)),
+    tile('נרשמו',fmt(c.signup),c.signup||0,p.signups),
+    tile('השלימו',pct(c.signup,c.signup_start)),
+    tile('נרשמים סה"כ',signupTotal==null?'-':fmt(signupTotal)),
+  ]);
+  table('#sFollows',ae.follows,['רשת','לחיצות'],r=>[esc(r.network||'?'),fmt(r.n)]);
   table('#sShare',ae.shares,['מקום','ערוץ','לחיצות'],r=>[esc(PLACE[r.place]||r.place||'?'),esc(r.channel||'?'),fmt(r.n)]);
-  const d=ae.daily||[],m=Math.max(1,...d.map(x=>+x.n)),w=600/Math.max(1,d.length);
-  $('#daily').innerHTML=d.map((x,i)=>`<rect x="${i*w+1}" y="${120-(+x.n/m*110)}" width="${Math.max(1,w-2)}" height="${+x.n/m*110}" fill="url(#g)"><title>${x.day}: ${fmt(x.n)}</title></rect>`).join('')+'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8a3cff"/></linearGradient></defs>';
-  $('#dailyNote').textContent=d.length?`${d[0].day.slice(0,10)} → ${d[d.length-1].day.slice(0,10)}, שיא ${fmt(m)} ביום`:'אין נתונים';
-  table('#countries',ae.countries,['מדינה','ביקורים'],r=>[esc(r.country||'?'),fmt(r.n)]);
-  table('#devices',ae.devices,['מכשיר','ביקורים'],r=>[esc(r.device),fmt(r.n)]);
-  table('#follows',ae.follows,['רשת','לחיצות'],r=>[esc(r.network||'?'),fmt(r.n)]);
   table('#counts',Object.entries(c).sort((a,b)=>b[1]-a[1]),['אירוע','כמות'],([k,val])=>[esc(k),fmt(val)]);
 }
-function table(sel,rows,cols,render){
-  const t=$(sel);if(!rows||!rows.length){t.innerHTML='<tr><td class="muted">אין נתונים</td></tr>';return;}
-  t.innerHTML='<tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>'+rows.map(r=>'<tr>'+render(r).map(v=>`<td>${v}</td>`).join('')+'</tr>').join('');
+
+// ---------- a game ----------
+function renderGame(s,ae){
+  const c=ae.counts||{},p=ae.prev||{},rt=ae.rates||{},ret=ae.retention||{},sl=ae.sessionLength||{};
+  const users=ae.uniques?+ae.uniques.users:0;
+  tiles('#tiles',[
+    tile('ביקורים',fmt(c.session_start),c.session_start||0,p.visits),
+    tile('אנשים',fmt(users),users,p.users),
+    tile('התחילו משחק',fmt(c.visits_started),c.visits_started||0,p.started),
+    tile('סיימו ריצה',fmt(c.run_end),c.run_end||0,p.runEnd),
+    tile('לחצו שיתוף',fmt(rt.shared),rt.shared||0,p.shared),
+    tile('הגיעו משיתוף',fmt(c.referral_start),c.referral_start||0,p.referrals),
+    tile('שחקנים (סה"כ, מאז ומעולם)',fmt(s.d1.players)),
+    tile('שיא / ממוצע בלוח',s.d1.bestScore==null?'-':`${fmt(s.d1.bestScore)} / ${fmt(s.d1.avgScore)}`),
+  ]);
+  const f=ae.funnel,max=f[0].n||1;
+  $('#funnelNote').textContent=ae.uniques?`· ${fmt(ae.uniques.users)} אנשים, ${fmt(ae.uniques.sessions)} ביקורים`:'';
+  $('#funnel').innerHTML=f.map((x,i)=>`<div><span>${{session_start:'הגיעו',visits_started:'התחילו',run_end:'סיימו ריצה',share_click:'לחצו שיתוף',referral_start:'הגיעו משיתוף'}[x.name]}</span><div class="bar" style="width:${Math.max(2,x.n/max*100)}%"></div><b>${fmt(x.n)}</b><span class="muted" title="${i&&x.n>f[i-1].n?'יותר מהשלב הקודם: חברים הגיעו מקישור ששותף בלי כפתור השיתוף (העתקת כתובת, צילום מסך)':''}">${!i?'':x.n>f[i-1].n?'×'+(x.n/Math.max(1,f[i-1].n)).toFixed(0):pct(x.n,f[i-1].n)}</span></div>`).join('');
+  tiles('#rates',[
+    tile('התחילו (מתוך הביקורים)',pct(rt.started,c.session_start)),
+    tile('סיימו ריצה (מתוך מי שהתחיל)',pct(rt.runEnd,rt.started)),
+    tile('ניצחו (מתוך מי שהתחיל)',rt.won?pct(rt.won,rt.started):'-'),
+    tile('ניסו שוב אחרי הפסד',`${pct(rt.againAfterLoss,rt.lost)} <small class="muted" style="font-size:12px">${fmt(rt.againAfterLoss)}/${fmt(rt.lost)}</small>`),
+    tile('שיחקו שוב אחרי ניצחון',rt.won?pct(rt.againAfterWin,rt.won):'-'),
+    tile('שיתפו (מתוך מי שסיים)',pct(rt.shared,rt.runEnd)),
+    tile('K (חברים לכל מתחיל)',rt.started?(c.referral_start/rt.started).toFixed(2):'-'),
+  ]);
+  // left = started the stage, then neither won nor lost it (closed the page, or the stage cannot be lost)
+  // reach = of the visits that started the game, the share that got to this stage (a bar, so the drop-off shows)
+  table('#stages',ae.stages,['שלב','הגיעו לשלב','התחילו','ניצחו','אחוז ניצחון','הפסידו','ניסו שוב','עזבו באמצע','זמן הפסד ממוצע'],r=>[
+    esc(r.stage),
+    `<div style="display:flex;align-items:center;gap:6px;min-width:110px"><div class="bar" style="width:${Math.max(2,Math.round(r.started/Math.max(1,rt.started)*80))}px"></div>${pct(r.started,rt.started)}</div>`,
+    fmt(r.started),fmt(r.won),`<b>${pct(r.won,r.started)}</b>`,fmt(r.lost),
+    r.lost?`${fmt(r.retried)} <span class="muted">${pct(r.retried,r.lost)}</span>`:'-',
+    `${fmt(Math.max(0,r.started-r.won-r.lost))} <span class="muted">${pct(Math.max(0,r.started-r.won-r.lost),r.started)}</span>`,r.avgLossS==null?'-':dur(r.avgLossS)]);
+  tiles('#engage',[
+    tile('חזרו למחרת (D1)',pct(ret.d1?.back,ret.d1?.base)),
+    tile('חזרו ביום ה־7 (D7)',pct(ret.d7?.back,ret.d7?.base)),
+    tile('חזרו תוך שבוע',pct(ret.w7?.back,ret.w7?.base)),
+    tile('אורך ביקור (חציון)',dur(sl.medianS)),
+    tile('אורך ביקור (ממוצע)',dur(sl.meanS)),
+  ]);
+  $('#engageNote').textContent=`D1 מתוך ${fmt(ret.d1?.base)} אנשים, D7 מתוך ${fmt(ret.d7?.base)}. "היום הראשון" = הראשון בתוך הטווח. אורך ביקור לפי ${fmt(sl.visits)} ביקורים שנסגרו (ביקור שנסגר בלי אירוע סיום לא נספר).`;
+  heat('#heat',ae.hourly);
+  table('#channels',Object.entries(ae.channels||{}).sort((a,b)=>b[1].visits-a[1].visits),['ערוץ','ביקורים','התחילו','סיימו','שיתפו','הביאו (k)'],([k,v])=>[
+    esc(k),fmt(v.visits),`${fmt(v.starts)} <span class="muted">${pct(v.starts,v.visits)}</span>`,`${fmt(v.runEnds)} <span class="muted">${pct(v.runEnds,v.starts)}</span>`,
+    `${fmt(v.shareClicks)} <span class="muted">${pct(v.shareClicks,v.starts)}</span>`,`${fmt(v.referrals)} (${v.starts?(v.referrals/v.starts).toFixed(2):'-'})`]);
+  bars('#daily','#dailyNote',ae.daily);
+  table('#countries',ae.countries,['מדינה','ביקורים'],r=>[esc(r.country||'?'),fmt(r.n)]);
+  table('#cities',ae.cities,['עיר','מדינה','ביקורים'],r=>[esc(r.city||'?'),esc(r.country||''),fmt(r.n)]);
+  table('#devices',ae.devices,['מכשיר','ביקורים'],r=>[esc(r.device),fmt(r.n)]);
+  const vc=ae.viralCycle||{};
+  const hrs=h=>h==null?'-':h<1?Math.round(h*60)+' דק׳':h<48?h.toFixed(1)+' שע׳':(h/24).toFixed(1)+' ימים';
+  tiles('#cycle',[
+    tile('זמן מחזור (חציון)',hrs(vc.medianH)),
+    tile('חברים שהגיעו תוך 24 שעות',`${pct(vc.within24h,vc.pairs)}`),
+    tile('תוך 72 שעות',`${pct(vc.within72h,vc.pairs)}`),
+    tile('חברים שהגיעו מקישור',fmt(vc.pairs)),
+  ]);
+  $('#cycleNote').textContent='לפי ההגעה הראשונה של כל חבר. לא נספרים: מי שפתח קישור של עצמו, ומשתפים שהביקור הראשון שלהם לפני הטווח.';
+  table('#share',ae.share,['אירוע','ערוץ','כמות'],r=>[esc(r.name),esc(r.channel||'?'),fmt(r.n)]);
+  table('#referrals',ae.referrals,['משתף (userId קצר)','פתיחות'],r=>[r.owner?`<b>נדב</b> <span class="muted">${esc(r.fromUser)}</span>`:esc(r.fromUser||'?'),fmt(r.n)]);
+  table('#follows',ae.follows,['רשת','לחיצות'],r=>[esc(r.network||'?'),fmt(r.n)]);
+  table('#errBrowsers',ae.errorsByBrowser,['דפדפן','שגיאות'],r=>[esc(r.br),fmt(r.n)]);
+  table('#errors',ae.errors,['זמן','מכשיר','פרטים'],r=>[esc(String(r.timestamp).slice(0,19)),esc(r.device),`<span title="${esc(r.props)}">${esc(String(r.props).slice(0,120))}</span>`]);
+  table('#counts',Object.entries(c).sort((a,b)=>b[1]-a[1]),['אירוע','כמות'],([k,v])=>[esc(k),fmt(v)]);
 }
-const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
 async function load(){
-  loadSignups();
   const game=$('#game').value;const days=$('#days').value;if(!game)return;
-  const [s,b]=await Promise.all([api(`/v1/admin/games/${game}/stats?${days.startsWith('h')?`days=7&hours=${days.slice(1)}`:`days=${days}`}`),api(`/v1/admin/games/${game}/board?limit=50`)]);
-  const ae=s.ae,aeOk=!ae.error,isSite=game==='site';
+  const isSite=game==='site';
   document.body.classList.toggle('is-site',isSite);
-  if(isSite&&aeOk){renderSite(ae);return;}
-  const c=aeOk?ae.counts:{};
-  $('#tiles').innerHTML=[
-    ['שחקנים (סה"כ)',fmt(s.d1.players)],['שחקנים חדשים בטווח',fmt(s.d1.playersInRange)],['בלוח',fmt(s.d1.scores)],
-    ['שיא',s.d1.bestScore==null?'-':fmt(s.d1.bestScore)],['ממוצע',s.d1.avgScore==null?'-':fmt(s.d1.avgScore)],
-    ['ביקורים',aeOk?fmt(c.session_start):'-'],['סיימו ריצה',aeOk?fmt(c.run_end):'-'],['לחצו שיתוף',aeOk?fmt(c.share_click):'-'],['הגיעו משיתוף',aeOk?fmt(c.referral_start):'-'],
-  ].map(([l,v])=>`<div class="tile"><b>${v}</b><span>${l}</span></div>`).join('');
-  if(!aeOk){
-    const msg=`<div class="err">אנליטיקה לא זמינה: ${esc(ae.error)}\n(מקומית זה צפוי. בענן: הגדר CF_ACCOUNT_ID ו־CF_API_TOKEN.)</div>`;
-    for(const id of ['funnel','channels','countries','cities','devices','share','over','referrals','follows','errors','counts'])$('#'+id).innerHTML=msg;
-    $('#daily').innerHTML='';$('#dailyNote').textContent='';
-  }else{
-    const f=ae.funnel,max=f[0].n||1;
-    $('#funnelNote').textContent=ae.uniques?`· ${fmt(ae.uniques.users)} משתמשים ייחודיים, ${fmt(ae.uniques.sessions)} ביקורים`:'';
-    $('#funnel').innerHTML=f.map((x,i)=>`<div><span>${{session_start:'הגיעו',visits_started:'התחילו',run_end:'סיימו ריצה',share_click:'לחצו שיתוף',referral_start:'הגיעו משיתוף'}[x.name]}</span><div class="bar" style="width:${Math.max(2,x.n/max*100)}%"></div><b>${fmt(x.n)}</b><span class="muted">${i?pct(x.n,f[i-1].n):''}</span></div>`).join('');
-    const d=ae.daily||[],m=Math.max(1,...d.map(x=>+x.n)),w=600/Math.max(1,d.length);
-    $('#daily').innerHTML=d.map((x,i)=>`<rect x="${i*w+1}" y="${120-(+x.n/m*110)}" width="${Math.max(1,w-2)}" height="${+x.n/m*110}" fill="url(#g)"><title>${x.day}: ${fmt(x.n)}</title></rect>`).join('')+'<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#8a3cff"/></linearGradient></defs>';
-    $('#dailyNote').textContent=d.length?`${d[0].day.slice(0,10)} → ${d[d.length-1].day.slice(0,10)}, שיא ${fmt(m)} ביום`:'אין נתונים';
-    table('#channels',Object.entries(ae.channels||{}).sort((a,b)=>b[1].visits-a[1].visits),['ערוץ','ביקורים','התחילו','כניסה','סיימו','שיתוף','הביאו (k)'],([k,v])=>[esc(k),fmt(v.visits),fmt(v.starts),pct(v.starts,v.visits),fmt(v.runEnds),pct(v.shareClicks,v.starts),`${fmt(v.referrals)} (${v.starts?(v.referrals/v.starts).toFixed(2):'-'})`]);
-    table('#countries',ae.countries,['מדינה','ביקורים'],r=>[esc(r.country||'?'),fmt(r.n)]);
-    table('#cities',ae.cities,['עיר','מדינה','ביקורים'],r=>[esc(r.city||'?'),esc(r.country||''),fmt(r.n)]);
-    table('#devices',ae.devices,['מכשיר','ביקורים'],r=>[esc(r.device),fmt(r.n)]);
-    table('#share',ae.share,['אירוע','ערוץ','כמות'],r=>[esc(r.name),esc(r.channel||'?'),fmt(r.n)]);
-    table('#over',ae.overByStage,['שלב','הפסדים','זמן ממוצע (ש׳)'],r=>[esc(r.stage||'?'),fmt(r.n),Math.round(r.avgTime||0)]);
-    table('#referrals',ae.referrals,['משתף (userId קצר)','פתיחות'],r=>[esc(r.fromUser||'?'),fmt(r.n)]);
-    table('#follows',ae.follows,['רשת','לחיצות'],r=>[esc(r.network||'?'),fmt(r.n)]);
-    table('#errors',ae.errors,['זמן','מכשיר','פרטים'],r=>[esc(String(r.timestamp).slice(0,19)),esc(r.device),`<span title="${esc(r.props)}">${esc(String(r.props).slice(0,120))}</span>`]);
-    table('#counts',Object.entries(c).sort((a,b)=>b[1]-a[1]),['אירוע','כמות'],([k,v])=>[esc(k),fmt(v)]);
-  }
+  $('#prevNote').textContent=periodNote(days);
+  const signupTotal=isSite?loadSignups():Promise.resolve(null);
+  const [s,b]=await Promise.all([api(`/v1/admin/games/${game}/stats?${days.startsWith('h')?`days=7&hours=${days.slice(1)}`:`days=${days}`}`),isSite?{rows:[]}:api(`/v1/admin/games/${game}/board?limit=50`)]);
+  const ae=s.ae;
+  $('#aeErr').textContent=ae.error?`אנליטיקה לא זמינה: ${ae.error}\n(מקומית זה צפוי. בענן: הגדר CF_ACCOUNT_ID ו־CF_API_TOKEN.)`:'';
+  if(ae.error){$('#tiles').innerHTML=isSite?'':tile('שחקנים (סה"כ)',fmt(s.d1.players));return;}
+  if(isSite){renderSite(ae,await signupTotal);return;}
+  renderGame(s,ae);
   table('#board',b.rows,['#','כינוי','ניקוד','זמן','שלב','גרסה','מדינה','עודכן',''],(r)=>{
     const i=b.rows.indexOf(r)+1;
     return [i,esc(r.nick||'אנונימי'),fmt(r.score),r.duration_s??'',esc(r.stage||''),esc(r.version||''),esc(r.country||''),esc(String(r.updated_at).slice(0,16)),`<button class="danger" data-del="${r.user_id}" style="padding:4px 10px;font-size:12px">מחק</button>`];

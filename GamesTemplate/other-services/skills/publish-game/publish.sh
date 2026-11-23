@@ -74,8 +74,10 @@ const fs=require('fs');const [gj,reg,out,id]=process.argv.slice(2);
 const g=JSON.parse(fs.readFileSync(gj,'utf8'));
 let r={games:[]};try{r=JSON.parse(fs.readFileSync(reg,'utf8'));}catch{}
 const {score,share,screens,...pub}=g;pub.id=pub.id||id;
-pub.publishedAt=pub.publishedAt||new Date().toISOString().slice(0,10);pub.status=pub.status||'live';
 const i=r.games.findIndex(x=>x.slug===pub.slug||x.id===pub.id);
+// a republish keeps the first release date: it is the game's release record (the 2026-11-24 republish of all four
+// games wrote that day over their 2026-11-18 dates)
+pub.publishedAt=pub.publishedAt||(i>=0&&r.games[i].publishedAt)||new Date().toISOString().slice(0,10);pub.status=pub.status||'live';
 if(i>=0)r.games[i]={...r.games[i],...pub};else r.games.unshift(pub);
 fs.writeFileSync(out,JSON.stringify(r,null,2)+'\n');console.log('  '+(i>=0?'updated':'added')+' '+pub.slug+' → '+out);
 EOF
