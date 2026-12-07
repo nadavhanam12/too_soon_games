@@ -128,4 +128,9 @@ done
 echo "  /v1/version → $GOT"
 printf '%s' "$GOT" | grep -q "\"$NEW\"" || fail "deployed version is not $NEW after 30 s. Rollback: npx wrangler rollback"
 ADMIN_KEY="$(devvar ADMIN_KEY)" node test/smoke.mjs "$URL" || fail "smoke test failed against $URL. Rollback: npx wrangler rollback"
+# security (2026-12-06 audit): the admin page must not load in a frame and carries its own CSP (routes/admin.ts)
+AH="$(curl -sI "$URL/admin" | tr -d '\r' || true)"
+for H in "content-security-policy:.*frame-ancestors 'none'" "x-frame-options: DENY"; do
+  printf '%s' "$AH" | grep -qi "^$H" && echo "  admin header ok: ${H%%:*}" || warn "admin page header missing: ${H%%:*} (src/routes/admin.ts)"
+done
 echo; echo "[deploy] done: $CUR → $NEW at $URL"

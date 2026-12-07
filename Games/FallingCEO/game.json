@@ -18,6 +18,7 @@
     "label": "seconds survived",
     "max": 3600,
     "minDurationS": 3,
+    "maxPerS": 1.2,
     "higherIsBetter": true
   },
   "share": {

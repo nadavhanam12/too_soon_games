@@ -158,6 +158,14 @@ if [ -z "$PUBLIC_BASE" ]; then warn "studio.json publicBase empty - verify manua
   [ "$C1" = "200" ] || warn "game page is not 200"
   OG="$(curl -s "$URL?c=42&n=Test" | grep -o 'og:title" content="[^"]*' | head -1 || true)"; echo "  og:title with challenge → ${OG:-<none>}"
   printf '%s' "$OG" | grep -q 'Test scored 42' || warn "challenge OG rewrite not detected (is _worker.js in dist?)"
+  # security (2026-12-06 audit): a nick with "$'" must stay plain text in og:title, not splice the page in (rewrite.ts)
+  OG2="$(curl -s "$URL?c=5&n=%24%27" | grep -o 'og:title" content="[^"]*' | head -1 || true)"; echo "  og:title with nick \$' → ${OG2:-<none>}"
+  printf '%s' "$OG2" | grep -q '\$&#39; scored 5' || warn "nick \$' not kept literal in og:title (functions/rewrite.ts setMeta)"
+  # security headers from dist/_headers (frontend/build.ts): CSP with frame-ancestors, X-Frame-Options, HSTS
+  HDRS="$(curl -sI "$URL" | tr -d '\r' || true)"
+  for H in "content-security-policy:.*frame-ancestors 'self'" "x-frame-options: SAMEORIGIN" "strict-transport-security: max-age="; do
+    printf '%s' "$HDRS" | grep -qi "^$H" && echo "  header ok: ${H%%:*}" || warn "security header missing on the game page: ${H%%:*} (frontend/build.ts _headers)"
+  done
 fi
 if [ -n "$API_BASE" ]; then
   C2="$(curl -s -o /dev/null -w '%{http_code}' "$API_BASE/v1/games/$SLUG/board" || true)"; echo "  board → $C2"

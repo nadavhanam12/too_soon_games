@@ -123,8 +123,34 @@ export async function main(args: string[]): Promise<void> {
   writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map((u) => `  <url><loc>${base}${u}</loc><lastmod>${today}</lastmod></url>`)
     .join('\n')}\n</urlset>\n`);
+  // Content-Security-Policy: what a page may load. The pages carry inline scripts, so script-src keeps 'unsafe-inline';
+  // the policy still pins every origin the site talks to and blocks framing on other sites (the games run only here).
+  // Google / Apple entries are for the sign-up buttons (off while studio.json has no client ids); the Google ones follow
+  // its "Sign in with Google" CSP guide. Fonts come from Google Fonts. Cloudflare Web Analytics (studio.json
+  // cfWebAnalyticsToken, layout.ts) loads its beacon from static.cloudflareinsights.com and posts to cloudflareinsights.com.
+  // A new outside origin must be added here.
+  const api = studio.apiBase ? new URL(studio.apiBase).origin : '';
+  const csp = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com https://static.cloudflareinsights.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
+    "font-src 'self' https://fonts.gstatic.com",
+    // the game pages' favicon <link> uses the site's full address; www and pages.dev serve the same pages
+    `img-src 'self' data: ${new URL(base).origin}`,
+    "media-src 'self'",
+    `connect-src 'self' ${api} https://accounts.google.com/gsi/ https://appleid.apple.com https://cloudflareinsights.com`.replace(/\s+/g, ' '),
+    'frame-src https://accounts.google.com/gsi/ https://appleid.apple.com',
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'self'",
+  ].join('; ');
   writeFileSync(join(out, '_headers'), [
     '/*',
+    `  Content-Security-Policy: ${csp}`,
+    '  X-Frame-Options: SAMEORIGIN',
+    // a year of HTTPS-only; no includeSubDomains / preload, so other subdomains stay free to choose
+    '  Strict-Transport-Security: max-age=31536000',
     '  X-Content-Type-Options: nosniff',
     '  Referrer-Policy: strict-origin-when-cross-origin',
     '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
@@ -196,7 +222,17 @@ function validate(games: GameEntry[]): void {
 // Minimal static server for local checks (mirrors Pages: /x/ → /x/index.html, 404 → 404.html).
 function serve(root: string, port: number, host: string): void {
   const types: Record<string, string> = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.txt': 'text/plain', '.xml': 'application/xml' };
+  // the "/*" rule of _headers (security headers, CSP), so a local check sees what Pages sends; Cache-Control is left
+  // out so local edits show without a hard reload
+  const hf = join(root, '_headers');
+  const block = existsSync(hf) ? (readFileSync(hf, 'utf8').split(/\n\s*\n/).find((b) => b.startsWith('/*\n')) ?? '') : '';
+  const site: Record<string, string> = {};
+  for (const line of block.split('\n').slice(1)) {
+    const m = line.match(/^\s+([A-Za-z-]+):\s*(.+)$/);
+    if (m && m[1]!.toLowerCase() !== 'cache-control') site[m[1]!] = m[2]!;
+  }
   createServer((req, res) => {
+    for (const [k, v] of Object.entries(site)) res.setHeader(k, v);
     let p = decodeURIComponent((req.url || '/').split('?')[0] ?? '/');
     if (p.endsWith('/')) p += 'index.html';
     let file = join(root, p);

@@ -26,7 +26,8 @@ function metaContent(html: string, prop: string): string | null {
 
 function setMeta(html: string, prop: string, value: string): string {
   const re = new RegExp(`(<meta\\s+(?:property|name)=["']${prop}["']\\s+content=["'])([^"']*)(["'])`, 'i');
-  return re.test(html) ? html.replace(re, `$1${value}$3`) : html;
+  // a function, not a "$1…$3" string: a nick like "$'" or "$`" would otherwise splice the page's own markup into the tag
+  return re.test(html) ? html.replace(re, (_m, open: string, _old: string, close: string) => open + value + close) : html;
 }
 
 export function rewriteOg(html: string, params: ChallengeParams): string {

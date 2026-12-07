@@ -8,7 +8,13 @@ export async function admin(ctx: Ctx, parts: string[]): Promise<Response> {
   const { method } = ctx.req;
   // GET /admin → the page itself (it asks for the key and sends it as a header)
   if (parts.length === 0 && method === 'GET') {
-    return new Response(adminHtml, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+    return new Response(adminHtml, { headers: {
+      'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex',
+      // the page is one file with inline script and style that talks only to this API; nothing may frame it
+      'content-security-policy': "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer',
+      'strict-transport-security': 'max-age=31536000',
+    } });
   }
   await requireAdmin(ctx);
 

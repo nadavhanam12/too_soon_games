@@ -34,6 +34,11 @@ out = rewriteOg(GAME_HTML, { c: '42', n: '<img src=x onerror=alert(1)>' });
 check('nick escaped (angle brackets stripped, no raw tag)', !out.includes('<img') && out.includes('img src=x onerro scored'), out);
 out = rewriteOg(GAME_HTML, { c: '42', n: 'x"y' });
 check('quote in nick escaped', out.includes('x&quot;y scored'));
+// "$'", "$`", "$&" are replacement patterns in String.replace: they must come out as plain text, not splice the page in
+for (const n of ["$'", '$`', '$&', '$1']) {
+  out = rewriteOg(GAME_HTML, { c: '5', n });
+  check(`replacement pattern ${n} in nick kept literal`, out.includes(`content="${n.replace('&', '&amp;').replace("'", '&#39;')} scored 5 in Drop the Chip. Beat them?"`) && out.length < GAME_HTML.length + 80, out);
+}
 const HE_HTML = `<!doctype html><html lang="he" dir="rtl"><head><title>חופשה בטוחה</title>
 <meta property="og:title" content="חופשה בטוחה · Too Soon Games"></head><body></body></html>`;
 out = rewriteOg(HE_HTML, { c: '4200', n: 'דני' });
